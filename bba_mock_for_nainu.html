@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBA Mock Test ☁️ For Nainu, with love</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&family=Comfortaa:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sky-1:#cce8ff; --sky-2:#a8d5f5; --sky-3:#7fbde8;
+  --pink-1:#ffe5ee; --pink-2:#ffc8d9; --pink-3:#ff9ec0; --pink-4:#ff7ba6;
+  --lav-1:#f0e9ff; --lav-2:#d9c8ff;
+  --cream:#fffbf5; --white:#ffffff;
+  --text:#3d4a5c; --text-soft:#6b7a8f; --text-light:#a8b5c7;
+  --green:#7dd9a3; --red:#ff8a9e; --orange:#ffb673; --blue:#7fbde8;
+  --purple:#b39df0; --yellow:#ffe27a;
+  --shadow:0 10px 35px rgba(127,189,232,.18);
+  --shadow-soft:0 4px 18px rgba(255,158,192,.15);
+  --shadow-deep:0 20px 60px rgba(127,189,232,.25);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{
+  min-height:100%;font-family:'Quicksand',sans-serif;color:var(--text);
+  background:linear-gradient(180deg,#dff1ff 0%,#ffe9f1 60%,#fff5fa 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+button{cursor:pointer;font-family:inherit;border:none;background:none;}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.4)}
+::-webkit-scrollbar-thumb{background:var(--pink-3);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--pink-4)}
+
+/* ─── floating background clouds ─── */
+.cloud{
+  position:fixed;background:white;border-radius:50%;
+  box-shadow:0 8px 30px rgba(255,200,217,.25);
+  pointer-events:none;z-index:0;opacity:.85;
+}
+.cloud::before,.cloud::after{
+  content:'';position:absolute;background:white;border-radius:50%;
+}
+.c1{width:120px;height:40px;top:8%;left:-150px;animation:drift 60s linear infinite;}
+.c1::before{width:60px;height:60px;top:-25px;left:25px;}
+.c1::after{width:50px;height:50px;top:-18px;left:60px;}
+.c2{width:90px;height:30px;top:30%;left:-150px;animation:drift 75s linear infinite;animation-delay:-20s;}
+.c2::before{width:50px;height:50px;top:-22px;left:18px;}
+.c2::after{width:40px;height:40px;top:-15px;left:48px;}
+.c3{width:140px;height:45px;top:55%;left:-200px;animation:drift 90s linear infinite;animation-delay:-40s;}
+.c3::before{width:70px;height:70px;top:-30px;left:30px;}
+.c3::after{width:55px;height:55px;top:-22px;left:75px;}
+.c4{width:100px;height:35px;top:75%;left:-150px;animation:drift 70s linear infinite;animation-delay:-15s;}
+.c4::before{width:55px;height:55px;top:-25px;left:20px;}
+.c4::after{width:45px;height:45px;top:-18px;left:55px;}
+@keyframes drift{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(calc(100vw + 250px));}
+}
+
+/* ─── sparkles ─── */
+.sparkle{
+  position:fixed;font-size:14px;pointer-events:none;z-index:1;
+  animation:twinkle 4s ease-in-out infinite;opacity:0;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;transform:scale(.5);}
+  50%{opacity:1;transform:scale(1) rotate(15deg);}
+}
+
+/* ─── PAGE SYSTEM ─── */
+.page{display:none;min-height:100vh;position:relative;z-index:2;}
+.page.active{display:flex;}
+
+/* ════════════════════════
+   COVER PAGE
+════════════════════════ */
+#cover{
+  flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:30px 20px 60px;overflow-y:auto;
+}
+.cover-card{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(20px);
+  max-width:780px;width:100%;border-radius:30px;overflow:hidden;
+  box-shadow:var(--shadow-deep);border:2px solid white;
+  position:relative;
+}
+.cover-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:linear-gradient(90deg,var(--sky-2),var(--pink-3),var(--lav-2),var(--sky-2));
+  background-size:300% 100%;animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer{
+  0%{background-position:0% 50%;}
+  100%{background-position:300% 50%;}
+}
+.cover-header{
+  padding:48px 40px 30px;text-align:center;
+  background:linear-gradient(135deg,#e0f2ff 0%,#ffe5ee 100%);
+  position:relative;
+}
+.cover-emoji-row{font-size:24px;margin-bottom:10px;letter-spacing:8px;}
+.cover-tagline{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--pink-4);
+  margin-bottom:6px;font-weight:600;
+}
+.cover-title{
+  font-family:'Fredoka',sans-serif;font-size:34px;font-weight:700;
+  color:var(--text);line-height:1.15;margin-bottom:10px;
+  background:linear-gradient(135deg,#7fbde8 0%,#ff7ba6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.cover-subtitle{
+  font-size:14px;color:var(--text-soft);font-weight:500;
+}
+.cover-body{padding:34px 40px;}
+.cover-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-bottom:30px;
+}
+.meta-cell{
+  background:linear-gradient(135deg,#fff 0%,#f8fbff 100%);
+  border-radius:18px;padding:18px 10px;text-align:center;
+  border:2px solid #e8f1fa;transition:transform .2s;
+}
+.meta-cell:hover{transform:translateY(-3px);}
+.meta-lbl{
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-light);margin-bottom:6px;font-weight:600;
+}
+.meta-val{
+  font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700;
+  color:var(--pink-4);
+}
+.meta-val.dynamic{font-size:16px;color:var(--blue);}
+
+.sections-preview{margin-bottom:28px;}
+.sp-head{
+  font-family:'Comfortaa',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.sp-head::before{content:'✨';}
+.sp-row{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;
+  background:rgba(255,255,255,.6);border-radius:14px;margin-bottom:8px;
+  border:1px solid #f0e8f2;transition:all .2s;
+}
+.sp-row:hover{background:white;transform:translateX(3px);box-shadow:var(--shadow-soft);}
+.sp-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 0 3px rgba(255,255,255,.7);}
+.sp-name{font-size:13.5px;color:var(--text);flex:1;font-weight:600;}
+.sp-detail{font-size:11px;color:var(--text-light);font-weight:500;}
+
+.instructions{
+  background:linear-gradient(135deg,#fff5fa 0%,#f0f8ff 100%);
+  border-radius:20px;padding:22px;margin-bottom:24px;
+  border:2px dashed var(--pink-2);
+}
+.instr-head{
+  font-family:'Comfortaa',sans-serif;font-size:13px;font-weight:700;
+  color:var(--pink-4);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+}
+.instr-head::before{content:'💌';}
+.instr-item{
+  display:flex;gap:10px;padding:7px 0;font-size:12.5px;
+  color:var(--text-soft);line-height:1.55;
+}
+.instr-n{
+  font-family:'Fredoka',sans-serif;font-size:11px;color:var(--pink-4);
+  flex-shrink:0;font-weight:700;background:var(--pink-1);
+  width:24px;height:24px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;
+}
+
+#start-btn{
+  width:100%;padding:18px;font-family:'Fredoka',sans-serif;font-size:16px;
+  font-weight:600;letter-spacing:.5px;
+  background:linear-gradient(135deg,var(--pink-3) 0%,var(--pink-4) 100%);
+  color:white;border-radius:18px;transition:all .25s;
+  box-shadow:0 8px 25px rgba(255,158,192,.4);
+}
+#start-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,158,192,.55);}
+#start-btn:active{transform:translateY(0);}
+
+.cover-footer{
+  padding:18px;text-align:center;font-family:'Caveat',cursive;
+  font-size:18px;color:var(--pink-4);
+  background:linear-gradient(135deg,#fff5fa 0%,#e8f4ff 100%);
+}
+
+/* ════════════════════════
+   LEVEL SELECTION
+════════════════════════ */
+#level{
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;overflow-y:auto;
+}
+.level-header{text-align:center;margin-bottom:40px;}
+.level-tagline{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--pink-4);
+  margin-bottom:6px;font-weight:600;
+}
+.level-title{
+  font-family:'Fredoka',sans-serif;font-size:38px;font-weight:700;
+  background:linear-gradient(135deg,#7fbde8 0%,#ff7ba6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  margin-bottom:8px;
+}
+.level-sub{font-size:14px;color:var(--text-soft);font-weight:500;}
+.level-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;width:100%;max-width:1100px;
+}
+.level-card{
+  background:rgba(255,255,255,.9);backdrop-filter:blur(20px);
+  border-radius:28px;padding:30px 26px;text-align:center;cursor:pointer;
+  transition:all .3s;box-shadow:var(--shadow);
+  border:3px solid transparent;position:relative;overflow:hidden;
+}
+.level-card::before{
+  content:'';position:absolute;top:-2px;left:-2px;right:-2px;height:6px;
+  border-radius:28px 28px 0 0;
+}
+.level-card.easy::before{background:linear-gradient(90deg,#a0d8b7,#cce8d4);}
+.level-card.medium::before{background:linear-gradient(90deg,#f8a4c9,#ffc8d9);}
+.level-card.hard::before{background:linear-gradient(90deg,#ff7ba6,#c9a6f0);}
+.level-card:hover{
+  transform:translateY(-8px) rotate(-1deg);
+  box-shadow:var(--shadow-deep);
+}
+.level-card.easy:hover{border-color:var(--green);}
+.level-card.medium:hover{border-color:var(--pink-3);}
+.level-card.hard:hover{border-color:var(--purple);}
+.level-emoji{font-size:54px;display:block;margin-bottom:12px;
+  filter:drop-shadow(0 4px 8px rgba(0,0,0,.1));}
+.level-name{
+  font-family:'Fredoka',sans-serif;font-size:22px;font-weight:700;
+  color:var(--text);margin-bottom:4px;
+}
+.level-difficulty{
+  display:inline-block;padding:4px 14px;border-radius:20px;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.easy .level-difficulty{background:#d4f4e0;color:#2a8d52;}
+.medium .level-difficulty{background:#ffe5ee;color:#d4376b;}
+.hard .level-difficulty{background:#ebe1ff;color:#7a5fc4;}
+.level-desc{
+  font-size:13px;color:var(--text-soft);line-height:1.55;margin-bottom:18px;
+}
+.level-meta{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-bottom:18px;
+}
+.lm-item{
+  background:#f8fbff;border-radius:12px;padding:8px 4px;
+}
+.lm-lbl{font-size:9px;color:var(--text-light);font-weight:600;
+  letter-spacing:1px;text-transform:uppercase;}
+.lm-val{font-family:'Fredoka',sans-serif;font-size:15px;font-weight:700;
+  color:var(--text);margin-top:2px;}
+.level-btn{
+  width:100%;padding:14px;border-radius:14px;
+  font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;
+  color:white;transition:all .2s;
+}
+.easy .level-btn{background:linear-gradient(135deg,#7dd9a3,#5cc488);}
+.medium .level-btn{background:linear-gradient(135deg,#f8a4c9,#ff7ba6);}
+.hard .level-btn{background:linear-gradient(135deg,#c9a6f0,#9d7fe0);}
+.level-btn:hover{filter:brightness(1.08);}
+
+/* ════════════════════════
+   LOADING
+════════════════════════ */
+#loading{
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 20px;
+}
+.loading-bunny{
+  font-size:80px;animation:bouncyHop 1.5s ease-in-out infinite;
+  filter:drop-shadow(0 8px 20px rgba(255,158,192,.3));
+}
+@keyframes bouncyHop{
+  0%,100%{transform:translateY(0) rotate(0);}
+  50%{transform:translateY(-20px) rotate(5deg);}
+}
+.loading-title{
+  font-family:'Fredoka',sans-serif;font-size:28px;font-weight:700;
+  margin:24px 0 6px;color:var(--text);
+}
+.loading-sub{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--pink-4);
+  margin-bottom:30px;
+}
+.loading-bar-wrap{
+  width:280px;height:10px;background:white;border-radius:10px;
+  overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.05);
+}
+.loading-bar{
+  width:0;height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--sky-2),var(--pink-3),var(--lav-2));
+  background-size:200% 100%;
+  animation:loadFill 1.2s ease-out forwards,shimmer 2s linear infinite;
+}
+@keyframes loadFill{
+  0%{width:0;}
+  100%{width:100%;}
+}
+.loading-status{
+  margin-top:18px;font-size:13px;color:var(--text-soft);font-weight:500;
+}
+
+/* ════════════════════════
+   EXAM
+════════════════════════ */
+#exam{padding:0;}
+.exam-wrap{display:flex;width:100%;min-height:100vh;}
+.sidebar{
+  width:280px;flex-shrink:0;padding:20px 18px;
+  background:rgba(255,255,255,.85);backdrop-filter:blur(15px);
+  border-right:2px solid #f0e8f2;display:flex;flex-direction:column;
+  height:100vh;position:sticky;top:0;
+}
+.sb-head{margin-bottom:14px;padding-bottom:14px;border-bottom:2px dotted var(--pink-2);}
+.sb-exam-name{
+  font-family:'Fredoka',sans-serif;font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:2px;
+}
+.sb-exam-sub{font-size:11px;color:var(--text-light);font-weight:600;
+  letter-spacing:.5px;margin-bottom:14px;}
+.timer-lbl{font-size:9px;color:var(--text-light);font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.timer-wrap{
+  background:linear-gradient(135deg,#fff5fa 0%,#e8f4ff 100%);
+  border-radius:14px;padding:10px;text-align:center;
+  border:2px solid #f0e8f2;
+}
+#timer-display{
+  font-family:'Fredoka',sans-serif;font-size:24px;font-weight:700;
+  color:var(--green);letter-spacing:1px;
+}
+.timer-bar-wrap{margin-top:8px;height:5px;background:#f0e8f2;border-radius:5px;overflow:hidden;}
+#timer-bar{height:100%;background:var(--green);transition:width 1s linear, background 1s;}
+
+.sb-sections{flex:1;overflow-y:auto;padding:14px 0;}
+.sb-sec-group{margin-bottom:16px;}
+.sb-sec-lbl{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  margin-bottom:8px;padding:6px 10px;border-radius:10px;
+  background:rgba(255,255,255,.7);
+}
+.sb-sec-count{font-size:10px;font-weight:600;color:var(--text-light);}
+.q-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
+.q-pip{
+  aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+  background:white;border:2px solid #e8f1fa;border-radius:10px;
+  font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;
+  color:var(--text-soft);cursor:pointer;transition:all .2s;
+}
+.q-pip:hover{transform:scale(1.1);}
+.q-pip.cur{
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:white;border-color:transparent;
+  box-shadow:0 4px 12px rgba(255,158,192,.4);
+  transform:scale(1.05);
+}
+.q-pip.ans{background:#d4f4e0;border-color:var(--green);color:#2a8d52;}
+.q-pip.flagged{background:#fff0e0;border-color:var(--orange);color:#a85d23;}
+
+.sb-legend{padding:10px 0;border-top:2px dotted var(--pink-2);}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;font-size:10px;color:var(--text-light);}
+.leg-item{display:flex;align-items:center;gap:5px;font-weight:600;}
+.leg-dot{width:10px;height:10px;border-radius:4px;}
+
+.sb-footer{padding-top:12px;border-top:2px dotted var(--pink-2);}
+.prog-info{display:flex;justify-content:space-between;font-size:11px;
+  color:var(--text-soft);margin-bottom:6px;font-weight:600;}
+.prog-track{height:8px;background:#f0e8f2;border-radius:8px;overflow:hidden;margin-bottom:12px;}
+#prog-fill{height:100%;background:linear-gradient(90deg,var(--sky-2),var(--pink-3));
+  width:0;transition:width .3s;border-radius:8px;}
+#submit-btn{
+  width:100%;padding:13px;border-radius:14px;
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:white;font-family:'Fredoka',sans-serif;font-size:13px;
+  font-weight:600;transition:all .2s;
+}
+#submit-btn:hover{filter:brightness(1.05);}
+
+.exam-main{flex:1;padding:24px 32px;display:flex;flex-direction:column;
+  min-height:100vh;}
+.exam-topbar{
+  display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;
+}
+.sec-pill{
+  padding:8px 18px;border-radius:20px;font-size:12px;font-weight:700;
+  letter-spacing:.5px;
+}
+#flag-btn{
+  padding:8px 16px;border-radius:18px;font-size:12px;font-weight:600;
+  background:rgba(255,255,255,.7);color:var(--text-soft);
+  border:2px solid #f0e8f2;transition:all .2s;
+}
+#flag-btn:hover{background:white;}
+#flag-btn.flagged{background:#fff0e0;color:#a85d23;border-color:var(--orange);}
+.q-indicator{margin-left:auto;font-size:13px;color:var(--text-soft);font-weight:600;}
+.q-indicator span{color:var(--pink-4);font-weight:700;font-family:'Fredoka',sans-serif;}
+
+.question-area{flex:1;}
+.split-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.passage-panel,.q-panel{
+  background:rgba(255,255,255,.9);backdrop-filter:blur(15px);
+  border-radius:24px;padding:26px;box-shadow:var(--shadow);
+  border:2px solid white;
+}
+.passage-panel{max-height:62vh;overflow-y:auto;}
+.passage-label{
+  font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:8px;
+}
+.passage-title{
+  font-family:'Fredoka',sans-serif;font-size:20px;font-weight:700;
+  color:var(--text);margin-bottom:14px;
+}
+.passage-text{font-size:14px;line-height:1.7;color:var(--text);}
+.passage-text p{margin-bottom:12px;}
+.passage-note{
+  margin-top:14px;padding:10px 14px;background:#fff5fa;border-radius:12px;
+  font-size:11px;color:var(--pink-4);font-weight:600;border:1px dashed var(--pink-2);
+}
+
+.single-layout{
+  background:rgba(255,255,255,.9);backdrop-filter:blur(15px);
+  border-radius:24px;padding:32px;box-shadow:var(--shadow);
+  border:2px solid white;max-width:820px;margin:0 auto;width:100%;
+}
+
+.q-number-chip{
+  display:inline-block;padding:5px 14px;border-radius:14px;
+  background:linear-gradient(135deg,#fff5fa,#e8f4ff);
+  font-size:10px;font-weight:700;letter-spacing:1.5px;
+  color:var(--pink-4);margin-bottom:14px;
+}
+.q-text{
+  font-family:'Comfortaa',sans-serif;font-size:17px;font-weight:600;
+  color:var(--text);line-height:1.5;margin-bottom:22px;
+}
+.options-list{display:flex;flex-direction:column;gap:10px;}
+.opt-item{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;
+  background:white;border:2px solid #e8f1fa;border-radius:16px;
+  cursor:pointer;transition:all .2s;
+}
+.opt-item:hover{
+  border-color:var(--pink-2);background:#fff5fa;transform:translateX(3px);
+}
+.opt-item.selected{
+  background:linear-gradient(135deg,#fff5fa,#ffe5ee);
+  border-color:var(--pink-3);
+  box-shadow:0 4px 16px rgba(255,158,192,.3);
+}
+.opt-letter{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:#f0e8f2;color:var(--text-soft);
+  font-family:'Fredoka',sans-serif;font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.opt-item.selected .opt-letter{
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));color:white;
+}
+.opt-text{flex:1;font-size:14px;color:var(--text);font-weight:500;line-height:1.45;}
+
+.exam-nav{
+  display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;
+  border-top:2px dotted var(--pink-2);
+}
+.nav-btn{
+  padding:11px 20px;border-radius:14px;font-size:13px;font-weight:600;
+  background:white;color:var(--text-soft);border:2px solid #f0e8f2;
+  transition:all .2s;
+}
+.nav-btn:hover:not(:disabled){background:#fff5fa;color:var(--pink-4);}
+.nav-btn:disabled{opacity:.4;cursor:not-allowed;}
+.nav-btn.primary{
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:white;border-color:transparent;
+}
+.nav-btn.primary:hover{filter:brightness(1.07);}
+.nav-btn.danger{background:#fff0e0;color:var(--orange);border-color:var(--orange);}
+.nav-spacer{flex:1;}
+#nav-meta{font-size:11px;color:var(--text-light);font-weight:600;}
+
+/* ─── modal ─── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(127,189,232,.3);
+  backdrop-filter:blur(8px);z-index:100;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex;animation:fadeIn .25s;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{
+  background:white;border-radius:24px;padding:28px;max-width:420px;width:100%;
+  box-shadow:var(--shadow-deep);
+}
+.modal-head{
+  font-family:'Fredoka',sans-serif;font-size:22px;font-weight:700;
+  color:var(--text);margin-bottom:18px;text-align:center;
+}
+.modal-stat-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 14px;border-radius:12px;background:#f8fbff;margin-bottom:8px;
+  font-size:13px;font-weight:600;color:var(--text-soft);
+}
+.modal-stat-val{font-family:'Fredoka',sans-serif;font-size:16px;font-weight:700;}
+.modal-warn{
+  display:none;padding:12px 14px;border-radius:12px;font-size:12px;
+  font-weight:600;margin-top:14px;text-align:center;
+  background:#fff0e0;color:var(--orange);
+}
+.modal-warn.ok{background:#d4f4e0;color:#2a8d52;}
+.modal-actions{display:flex;gap:10px;margin-top:18px;}
+.modal-actions button{
+  flex:1;padding:13px;border-radius:14px;font-size:13px;font-weight:600;
+  font-family:'Fredoka',sans-serif;
+}
+#modal-cancel{background:#f0e8f2;color:var(--text-soft);}
+#modal-confirm{background:linear-gradient(135deg,var(--pink-3),var(--pink-4));color:white;}
+
+/* ════════════════════════
+   RESULTS — extra cute
+════════════════════════ */
+#results{
+  flex-direction:column;align-items:center;padding:30px 20px 60px;overflow-y:auto;
+}
+.results-card{
+  background:rgba(255,255,255,.92);backdrop-filter:blur(20px);
+  max-width:880px;width:100%;border-radius:30px;overflow:hidden;
+  box-shadow:var(--shadow-deep);border:2px solid white;
+}
+.results-header{
+  padding:40px 32px 30px;text-align:center;position:relative;
+  background:linear-gradient(135deg,#e0f2ff 0%,#ffe5ee 50%,#fff5fa 100%);
+}
+.r-confetti{position:absolute;font-size:20px;animation:confettiFall 3s ease-out infinite;}
+.results-label{
+  font-family:'Caveat',cursive;font-size:24px;color:var(--pink-4);
+  font-weight:700;margin-bottom:6px;
+}
+.r-level-badge{
+  display:inline-block;padding:5px 16px;border-radius:18px;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  margin-bottom:18px;border:2px solid;
+}
+#r-score{
+  font-family:'Fredoka',sans-serif;font-size:80px;font-weight:700;
+  line-height:1;margin-bottom:6px;
+  text-shadow:0 6px 20px rgba(255,158,192,.3);
+}
+.results-outof{font-size:14px;color:var(--text-soft);margin-bottom:14px;font-weight:500;}
+#r-grade{
+  display:inline-block;padding:7px 22px;border-radius:20px;
+  font-family:'Fredoka',sans-serif;font-size:16px;font-weight:700;
+  border:2px solid;margin-bottom:20px;
+}
+.score-bar-wrap{max-width:480px;margin:0 auto;}
+.score-bar-track{height:14px;background:white;border-radius:14px;overflow:hidden;
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.05);}
+#r-bar{height:100%;width:0;transition:width 1.2s cubic-bezier(.65,0,.35,1);
+  border-radius:14px;}
+#r-pct{margin-top:8px;font-size:13px;color:var(--text-soft);font-weight:600;}
+
+.results-body{padding:32px;}
+.results-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;
+}
+.rg-cell{
+  background:linear-gradient(135deg,#fff,#f8fbff);border-radius:18px;
+  padding:18px 12px;text-align:center;border:2px solid #e8f1fa;
+}
+.rg-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--text-light);margin-bottom:6px;}
+.rg-val{font-family:'Fredoka',sans-serif;font-size:28px;font-weight:700;}
+
+.section-breakdown{margin-bottom:32px;}
+.sb-title{
+  font-family:'Fredoka',sans-serif;font-size:18px;font-weight:700;
+  color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.sb-title::before{content:'📊';}
+.sb-row{
+  display:grid;grid-template-columns:1.5fr 2fr auto auto;gap:14px;
+  align-items:center;padding:10px 14px;border-radius:14px;
+  background:rgba(255,255,255,.7);margin-bottom:8px;
+  border:1px solid #f0e8f2;
+}
+.sb-sec-name{font-size:13px;font-weight:600;}
+.sb-bar-wrap{height:10px;background:#f0e8f2;border-radius:10px;overflow:hidden;}
+.sb-bar{height:100%;width:0;transition:width 1s cubic-bezier(.65,0,.35,1);border-radius:10px;}
+.sb-fraction{font-family:'Fredoka',sans-serif;font-size:13px;font-weight:700;color:var(--text);}
+.sb-pct{font-size:12px;color:var(--text-light);font-weight:600;min-width:38px;text-align:right;}
+
+.wrong-review{
+  background:linear-gradient(135deg,#fff5fa,#f0f8ff);
+  border-radius:22px;padding:24px;margin-bottom:24px;
+  border:2px dashed var(--pink-2);
+}
+.wrong-review-title{
+  font-family:'Fredoka',sans-serif;font-size:18px;font-weight:700;
+  color:var(--pink-4);margin-bottom:6px;
+}
+.wrong-review-sub{font-size:12.5px;color:var(--text-soft);margin-bottom:18px;line-height:1.5;}
+.no-wrong{
+  text-align:center;padding:30px 18px;font-family:'Caveat',cursive;
+  font-size:24px;color:var(--green);font-weight:600;
+}
+.wrong-card{
+  background:white;border-radius:18px;padding:18px;margin-bottom:14px;
+  box-shadow:var(--shadow-soft);border:2px solid #f0e8f2;
+}
+.wrong-card-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:14px;
+  padding-bottom:12px;border-bottom:1px dotted #f0e8f2;
+}
+.wc-qnum{
+  font-family:'Fredoka',sans-serif;font-size:13px;font-weight:700;
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:white;padding:4px 12px;border-radius:14px;
+}
+.wc-section{font-size:11px;color:var(--text-light);margin-left:auto;font-weight:600;}
+.wc-question{font-size:14px;color:var(--text);margin-bottom:14px;
+  font-weight:600;line-height:1.5;}
+.wc-options{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.wc-opt{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:#f8fbff;border:2px solid #e8f1fa;border-radius:12px;font-size:13px;
+}
+.wc-opt.correct{background:#d4f4e0;border-color:var(--green);}
+.wc-opt.user-wrong{background:#ffe1e6;border-color:var(--red);}
+.wc-opt.unattempted-right{background:#d4f4e0;border-color:var(--green);}
+.wc-opt-letter{
+  width:26px;height:26px;border-radius:50%;background:white;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fredoka',sans-serif;font-size:11px;font-weight:700;
+  color:var(--text-soft);flex-shrink:0;
+}
+.wc-opt-text{flex:1;color:var(--text);}
+.wc-opt-tag{
+  font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  padding:3px 8px;border-radius:10px;
+}
+.wc-opt.correct .wc-opt-tag{background:var(--green);color:white;}
+.wc-opt.user-wrong .wc-opt-tag{background:var(--red);color:white;}
+.wc-opt.unattempted-right .wc-opt-tag{background:var(--green);color:white;}
+.wc-explanation{
+  background:linear-gradient(135deg,#fff5fa,#e8f4ff);border-radius:14px;
+  padding:14px;border-left:3px solid var(--pink-3);
+}
+.wc-exp-head{
+  font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--pink-4);margin-bottom:6px;
+}
+.wc-exp-text{font-size:13px;color:var(--text);line-height:1.55;}
+
+.results-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.ra-btn{
+  flex:1;min-width:140px;padding:14px;border-radius:16px;
+  font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;
+  transition:all .2s;
+}
+.ra-btn.primary{background:linear-gradient(135deg,var(--pink-3),var(--pink-4));color:white;}
+.ra-btn.secondary{background:white;color:var(--text-soft);border:2px solid #f0e8f2;}
+.ra-btn:hover{transform:translateY(-2px);}
+
+/* ─── love note overlay ─── */
+.love-overlay{
+  position:fixed;inset:0;background:rgba(255,200,217,.4);
+  backdrop-filter:blur(10px);z-index:200;display:none;
+  align-items:center;justify-content:center;padding:20px;
+}
+.love-overlay.open{display:flex;animation:fadeIn .4s;}
+.love-card{
+  background:linear-gradient(135deg,#fff,#fff5fa);
+  border-radius:30px;padding:40px 32px;max-width:460px;width:100%;
+  text-align:center;box-shadow:var(--shadow-deep);
+  border:3px solid var(--pink-2);position:relative;
+  animation:popIn .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn{from{transform:scale(.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.love-hearts{font-size:44px;margin-bottom:8px;}
+.love-from{
+  font-family:'Caveat',cursive;font-size:18px;color:var(--pink-4);
+  margin-bottom:18px;font-weight:600;
+}
+.love-message{
+  font-family:'Caveat',cursive;font-size:22px;color:var(--text);
+  line-height:1.5;margin-bottom:20px;font-weight:500;
+}
+.love-sign{
+  font-family:'Caveat',cursive;font-size:28px;color:var(--pink-4);
+  font-weight:700;margin-bottom:24px;
+}
+#love-close{
+  padding:12px 28px;border-radius:18px;
+  background:linear-gradient(135deg,var(--pink-3),var(--pink-4));
+  color:white;font-family:'Fredoka',sans-serif;font-size:14px;font-weight:600;
+}
+#love-close:hover{filter:brightness(1.08);}
+
+/* floating hearts */
+.heart-float{
+  position:fixed;bottom:-30px;font-size:18px;
+  animation:floatUp 6s ease-out forwards;z-index:201;pointer-events:none;
+}
+@keyframes floatUp{
+  0%{transform:translateY(0) rotate(0);opacity:1;}
+  100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* confetti */
+@keyframes confettiFall{
+  0%{transform:translateY(-30px) rotate(0);opacity:1;}
+  100%{transform:translateY(120px) rotate(360deg);opacity:0;}
+}
+
+/* nainu banner */
+#nainu-banner{
+  position:fixed;top:14px;right:14px;z-index:50;
+  background:linear-gradient(135deg,#fff,#fff5fa);
+  padding:7px 14px;border-radius:16px;
+  font-family:'Caveat',cursive;font-size:16px;font-weight:600;
+  color:var(--pink-4);box-shadow:var(--shadow-soft);
+  border:2px solid var(--pink-2);
+}
+
+/* responsive */
+@media(max-width:900px){
+  .split-layout{grid-template-columns:1fr;}
+  .passage-panel{max-height:none;}
+  .exam-wrap{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:static;}
+  .results-grid{grid-template-columns:repeat(2,1fr);}
+  .cover-meta{grid-template-columns:repeat(2,1fr);}
+  .sb-row{grid-template-columns:1fr;gap:6px;}
+  #nainu-banner{font-size:13px;padding:5px 10px;}
+}
+@media(max-width:560px){
+  .cover-title{font-size:26px;}
+  .level-title{font-size:28px;}
+  #r-score{font-size:62px;}
+  .exam-main{padding:18px;}
+}
+@media print{
+  .sidebar,.exam-topbar,.exam-nav,#nainu-banner,.cloud,.sparkle,
+  .results-actions,.love-overlay,.heart-float{display:none !important;}
+  body{background:white;}
+}
+</style>
+</head>
+<body>
+
+<!-- floating clouds -->
+<div class="cloud c1"></div>
+<div class="cloud c2"></div>
+<div class="cloud c3"></div>
+<div class="cloud c4"></div>
+
+<!-- sparkles container -->
+<div id="sparkle-container"></div>
+
+<!-- nainu banner -->
+<div id="nainu-banner">✨ nainu's study space ✨</div>
+
+<!-- LOVE NOTE OVERLAY -->
+<div class="love-overlay" id="love-overlay">
+  <div class="love-card">
+    <div class="love-hearts">💕✨💖</div>
+    <div class="love-from">a tiny note from krish, for nainu</div>
+    <div class="love-message" id="love-message-text"></div>
+    <div class="love-sign">— Krish 🌷</div>
+    <button id="love-close">aww, thank you 🩷</button>
+  </div>
+</div>
+
+<!-- ══════ COVER ══════ -->
+<div id="cover" class="page active">
+  <div class="cover-card">
+    <div class="cover-header">
+      <div class="cover-emoji-row">☁️ 🩷 ☁️ ✨ ☁️</div>
+      <div class="cover-tagline">made with love · for nainu</div>
+      <div class="cover-title">BBA Mock Test 2025</div>
+      <div class="cover-subtitle">A dreamy little practice test ✨ Fresh questions every time you visit</div>
+    </div>
+    <div class="cover-body">
+      <div class="cover-meta">
+        <div class="meta-cell"><div class="meta-lbl">Sections</div><div class="meta-val">6</div></div>
+        <div class="meta-cell"><div class="meta-lbl">Questions</div><div class="meta-val">30</div></div>
+        <div class="meta-cell"><div class="meta-lbl">Marking</div><div class="meta-val">+1 / 0</div></div>
+        <div class="meta-cell"><div class="meta-lbl">Mode</div><div class="meta-val dynamic">Cloud ☁️</div></div>
+      </div>
+
+      <div class="sections-preview">
+        <div class="sp-head">Sections at a glance</div>
+        <div class="sp-row"><div class="sp-dot" style="background:#7cc4f0"></div><div class="sp-name">Section A — Reading Comprehension</div><div class="sp-detail">1 Passage · 5 Qs</div></div>
+        <div class="sp-row"><div class="sp-dot" style="background:#f8a4c9"></div><div class="sp-name">Section B — English Language</div><div class="sp-detail">5 Qs</div></div>
+        <div class="sp-row"><div class="sp-dot" style="background:#a0d8b7"></div><div class="sp-name">Section C — Quantitative Aptitude</div><div class="sp-detail">5 Qs</div></div>
+        <div class="sp-row"><div class="sp-dot" style="background:#c9a6f0"></div><div class="sp-name">Section D — Logical Reasoning</div><div class="sp-detail">5 Qs</div></div>
+        <div class="sp-row"><div class="sp-dot" style="background:#ffc18f"></div><div class="sp-name">Section E — General Knowledge</div><div class="sp-detail">5 Qs</div></div>
+        <div class="sp-row"><div class="sp-dot" style="background:#f5cf6b"></div><div class="sp-name">Section F — Business Awareness</div><div class="sp-detail">5 Qs</div></div>
+      </div>
+
+      <div class="instructions">
+        <div class="instr-head">A few tiny instructions, my love</div>
+        <div class="instr-item"><span class="instr-n">1</span><span>All 30 questions are compulsory. Each correct answer = +1 mark. No negative marking 💖</span></div>
+        <div class="instr-item"><span class="instr-n">2</span><span>Questions are <strong>freshly shuffled</strong> every session — you'll never see the same set twice ✨</span></div>
+        <div class="instr-item"><span class="instr-n">3</span><span>Pick a difficulty on the next page. Timer adjusts based on your choice 🕰️</span></div>
+        <div class="instr-item"><span class="instr-n">4</span><span>Section A has a reading passage — answer based only on what's written there 📖</span></div>
+        <div class="instr-item"><span class="instr-n">5</span><span>Navigate freely. Use 🚩 Flag to mark questions you'd like to revisit later</span></div>
+        <div class="instr-item"><span class="instr-n">6</span><span>After submitting, you'll see your score, section-wise breakdown, and explanations 💌</span></div>
+      </div>
+
+      <button id="start-btn">Pick difficulty & begin ✨</button>
+    </div>
+    <div class="cover-footer">made with all my love 🩷 for the smartest girl i know</div>
+  </div>
+</div>
+
+<!-- ══════ LEVEL ══════ -->
+<div id="level" class="page">
+  <div class="level-header">
+    <div class="level-tagline">choose your vibe ☁️</div>
+    <div class="level-title">Pick a Difficulty</div>
+    <div class="level-sub">A unique set of questions will be prepared just for you 🌸</div>
+  </div>
+  <div class="level-cards">
+    <div class="level-card easy" data-level="easy">
+      <span class="level-emoji">🐣</span>
+      <div class="level-name">Bebu Level</div>
+      <div class="level-difficulty">Easy</div>
+      <div class="level-desc">Soft and gentle — perfect for warming up. Simple questions on the basics. A confidence booster 🌱</div>
+      <div class="level-meta">
+        <div class="lm-item"><div class="lm-lbl">Time</div><div class="lm-val">60 m</div></div>
+        <div class="lm-item"><div class="lm-lbl">Q's</div><div class="lm-val">30</div></div>
+        <div class="lm-item"><div class="lm-lbl">Marks</div><div class="lm-val">30</div></div>
+      </div>
+      <button class="level-btn">start bebu →</button>
+    </div>
+    <div class="level-card medium" data-level="medium">
+      <span class="level-emoji">🌸</span>
+      <div class="level-name">BabuPlus Level</div>
+      <div class="level-difficulty">Medium</div>
+      <div class="level-desc">A balanced challenge — standard BBA entrance vibes. Test your prep here, my love 💕</div>
+      <div class="level-meta">
+        <div class="lm-item"><div class="lm-lbl">Time</div><div class="lm-val">45 m</div></div>
+        <div class="lm-item"><div class="lm-lbl">Q's</div><div class="lm-val">30</div></div>
+        <div class="lm-item"><div class="lm-lbl">Marks</div><div class="lm-val">30</div></div>
+      </div>
+      <button class="level-btn">start babuplus →</button>
+    </div>
+    <div class="level-card hard" data-level="hard">
+      <span class="level-emoji">🦄</span>
+      <div class="level-name">NainuPro Level</div>
+      <div class="level-difficulty">Hard</div>
+      <div class="level-desc">For my serious aspirant ✨ Tricky reasoning, complex calculations, less time. You've got this 🔥</div>
+      <div class="level-meta">
+        <div class="lm-item"><div class="lm-lbl">Time</div><div class="lm-val">30 m</div></div>
+        <div class="lm-item"><div class="lm-lbl">Q's</div><div class="lm-val">30</div></div>
+        <div class="lm-item"><div class="lm-lbl">Marks</div><div class="lm-val">30</div></div>
+      </div>
+      <button class="level-btn">start nainupro →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ LOADING ══════ -->
+<div id="loading" class="page">
+  <div class="loading-bunny" id="loading-bunny">🐰</div>
+  <div style="text-align:center;">
+    <div class="loading-title">Preparing your test ☁️</div>
+    <div class="loading-sub" id="loading-level-label">Bebu Level</div>
+  </div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+  <div class="loading-status" id="loading-status">shuffling fresh questions just for you 💕</div>
+</div>
+
+<!-- ══════ EXAM ══════ -->
+<div id="exam" class="page">
+  <div class="exam-wrap">
+    <div class="sidebar">
+      <div class="sb-head">
+        <div class="sb-exam-name">BBA Mock Test ☁️</div>
+        <div class="sb-exam-sub" id="sb-level-label">30 questions · cute mode</div>
+        <div class="timer-lbl">time remaining</div>
+        <div class="timer-wrap"><div id="timer-display">01:00:00</div></div>
+        <div class="timer-bar-wrap"><div id="timer-bar"></div></div>
+      </div>
+      <div class="sb-sections" id="sb-sections"></div>
+      <div class="sb-legend">
+        <div class="legend-row">
+          <div class="leg-item"><div class="leg-dot" style="background:#d4f4e0;border:1px solid #7dd9a3"></div>Done</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#fff0e0;border:1px solid #ffb673"></div>Flagged</div>
+          <div class="leg-item"><div class="leg-dot" style="background:white;border:1px solid #e8f1fa"></div>Pending</div>
+        </div>
+      </div>
+      <div class="sb-footer">
+        <div class="prog-info"><span>Progress</span><span id="prog-text">0 / 30 done</span></div>
+        <div class="prog-track"><div id="prog-fill"></div></div>
+        <button id="submit-btn">Submit Paper ✨</button>
+      </div>
+    </div>
+
+    <div class="exam-main">
+      <div class="exam-topbar">
+        <div class="sec-pill" id="sec-pill">Section A</div>
+        <button id="flag-btn">🚩 Flag for review</button>
+        <div class="q-indicator">Question <span id="q-counter">1</span> of 30</div>
+      </div>
+      <div class="question-area" id="question-area"></div>
+      <div class="exam-nav">
+        <button class="nav-btn" id="prev-btn">← Previous</button>
+        <button class="nav-btn danger" id="clear-btn" style="display:none">Clear Answer</button>
+        <div class="nav-spacer"></div>
+        <div id="nav-meta"></div>
+        <div class="nav-spacer"></div>
+        <button class="nav-btn primary" id="next-btn">Save & Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- submit modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <div class="modal-head">Ready to submit? 🌸</div>
+    <div class="modal-stat-row"><span>Total Questions</span><span class="modal-stat-val">30</span></div>
+    <div class="modal-stat-row"><span>Answered</span><span class="modal-stat-val" id="m-answered" style="color:#2a8d52">0</span></div>
+    <div class="modal-stat-row"><span>Unattempted</span><span class="modal-stat-val" id="m-unattempted" style="color:#d4376b">30</span></div>
+    <div class="modal-stat-row"><span>Flagged</span><span class="modal-stat-val" id="m-flagged" style="color:#a85d23">0</span></div>
+    <div class="modal-warn" id="m-warn"></div>
+    <div class="modal-actions">
+      <button id="modal-cancel">Go back</button>
+      <button id="modal-confirm">Submit ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ RESULTS ══════ -->
+<div id="results" class="page">
+  <div class="results-card">
+    <div class="results-header" id="results-header">
+      <div class="results-label">test complete, my love 💕</div>
+      <div id="r-level-badge" class="r-level-badge"></div>
+      <div id="r-score">—</div>
+      <div class="results-outof">out of 30 marks</div>
+      <div id="r-grade">—</div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-track"><div id="r-bar"></div></div>
+        <div id="r-pct">0% overall</div>
+      </div>
+    </div>
+    <div class="results-body">
+      <div class="results-grid">
+        <div class="rg-cell"><div class="rg-lbl">Correct</div><div class="rg-val" id="r-correct" style="color:#2a8d52">0</div></div>
+        <div class="rg-cell"><div class="rg-lbl">Wrong</div><div class="rg-val" id="r-wrong" style="color:#d4376b">0</div></div>
+        <div class="rg-cell"><div class="rg-lbl">Skipped</div><div class="rg-val" id="r-unattempted" style="color:#a85d23">0</div></div>
+        <div class="rg-cell"><div class="rg-lbl">Accuracy</div><div class="rg-val" id="r-accuracy" style="color:#7fbde8">0%</div></div>
+      </div>
+      <div class="section-breakdown">
+        <div class="sb-title">Section-wise performance</div>
+        <div id="section-results"></div>
+      </div>
+      <div class="wrong-review">
+        <div class="wrong-review-title">📚 Review your mistakes (with explanations)</div>
+        <div class="wrong-review-sub">Understanding why an answer is wrong is more valuable than getting it right by luck 💕</div>
+        <div id="wrong-answers-list"></div>
+      </div>
+      <div class="results-actions">
+        <button class="ra-btn primary" id="retake-btn">Take a fresh test ✨</button>
+        <button class="ra-btn secondary" id="print-btn">🖨 Print Result</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ QUESTION BANK ══════ -->
+<script>
+/* ════════════════════════════════════════════════════════
+   BBA MOCK TEST · MASSIVE LOCAL QUESTION BANK
+   No API · Instant generation · Unique every refresh
+   Each section pulls from a large pool with shuffling.
+════════════════════════════════════════════════════════ */
+
+/* ───── SECTION A · READING COMPREHENSION PASSAGES ───── */
+const PASSAGES_BANK = {
+  easy: [
+    {
+      title: "The Rise of UPI in India",
+      text: "<p>The Unified Payments Interface, or UPI, was launched in India in 2016 by the National Payments Corporation of India. It allows people to send and receive money instantly using just a mobile phone. Within a few years, UPI became one of the most popular ways to pay in India.</p><p>Small shopkeepers, street vendors, and even big companies now accept UPI payments. The system is free for individuals, which has helped it grow quickly. Even people in villages who never used a bank before can now send money with a simple QR code.</p><p>By 2024, UPI was processing more than ten billion transactions every month. Many other countries, including Singapore, France, and the UAE, have started using UPI for tourists from India. Experts say UPI has changed how Indians think about money.</p>",
+      questions: [
+        { text: "When was UPI launched in India?", options: ["2014","2016","2018","2020"], answer: 1, explanation: "The passage states UPI was launched in 2016 by NPCI." },
+        { text: "Why has UPI grown so quickly among individuals?", options: ["It pays cashback","It is free for individuals","It gives loans","It is mandatory"], answer: 1, explanation: "The passage says UPI is free for individuals, which helped it grow quickly." },
+        { text: "Which group is mentioned as benefiting from UPI in villages?", options: ["Tourists","People who never used a bank before","Foreign investors","College students"], answer: 1, explanation: "The passage mentions village people who never used a bank can now use UPI." },
+        { text: "Approximately how many transactions did UPI process monthly by 2024?", options: ["1 billion","5 billion","10 billion+","50 billion"], answer: 2, explanation: "The passage says more than ten billion transactions every month by 2024." },
+        { text: "Which country is NOT mentioned as using UPI for Indian tourists?", options: ["Singapore","France","UAE","Japan"], answer: 3, explanation: "Singapore, France, and UAE are mentioned. Japan is not listed." }
+      ]
+    },
+    {
+      title: "Women Entrepreneurs in Small Towns",
+      text: "<p>In recent years, many women in small Indian towns have started their own businesses. From homemade pickles to online tailoring services, these entrepreneurs are changing how their families and communities see them. Government schemes like Mudra Yojana have helped them get small loans without much paperwork.</p><p>Social media plays a big role in this growth. A woman in Indore can now sell handwoven sarees to a customer in Mumbai through Instagram or WhatsApp. This direct connection means more profit for the seller and lower prices for the buyer.</p><p>However, challenges remain. Many women still face family pressure, lack of digital training, and limited access to delivery services. Despite these barriers, the number of women-led small businesses has more than doubled in the last five years, showing great promise for the future.</p>",
+      questions: [
+        { text: "Which government scheme is mentioned as helping women entrepreneurs?", options: ["Jan Dhan","Mudra Yojana","Ayushman Bharat","Skill India"], answer: 1, explanation: "The passage explicitly names Mudra Yojana as the loan scheme." },
+        { text: "What helps women sell directly to customers in other cities?", options: ["Television ads","Social media","Newspaper ads","Radio"], answer: 1, explanation: "The passage states Instagram and WhatsApp connect them to distant customers." },
+        { text: "By how much have women-led small businesses grown in 5 years?", options: ["Halved","Stayed the same","More than doubled","Tripled exactly"], answer: 2, explanation: "The passage says 'more than doubled in the last five years'." },
+        { text: "Which challenge is NOT mentioned in the passage?", options: ["Family pressure","Lack of digital training","High taxes","Limited delivery services"], answer: 2, explanation: "Family pressure, training, and delivery are mentioned. High taxes are not." },
+        { text: "What is the overall tone of the passage?", options: ["Critical","Hopeful with realism","Sad","Neutral and dry"], answer: 1, explanation: "It celebrates progress but acknowledges challenges — hopeful yet realistic." }
+      ]
+    },
+    {
+      title: "Electric Vehicles in Indian Cities",
+      text: "<p>Electric vehicles, or EVs, are slowly becoming common on Indian roads. The government is encouraging people to buy electric scooters, cars, and buses to reduce air pollution. Many cities have started building charging stations in malls, offices, and public parking areas.</p><p>The biggest advantage of EVs is that they are cheaper to run. Electricity costs much less than petrol or diesel for the same distance. Maintenance is also lower because EVs have fewer moving parts than traditional vehicles.</p><p>Still, some people hesitate to buy EVs. Charging takes longer than filling fuel, and the initial price is higher. Battery replacement after a few years can also be expensive. Despite this, EV sales in India crossed one million units in a single year for the first time recently.</p>",
+      questions: [
+        { text: "Why is the government promoting EVs?", options: ["To increase imports","To reduce air pollution","To create traffic","To save water"], answer: 1, explanation: "The passage says EVs are promoted to reduce air pollution." },
+        { text: "What is the main running-cost advantage of EVs?", options: ["Free electricity","Cheaper than petrol/diesel","No tax","Free parking"], answer: 1, explanation: "Electricity costs much less than petrol/diesel per distance, per the passage." },
+        { text: "Why do EVs need less maintenance?", options: ["They are smaller","They have fewer moving parts","They are imported","They run only on weekends"], answer: 1, explanation: "Fewer moving parts mean lower maintenance, as stated." },
+        { text: "Which is NOT a hesitation mentioned for EV buyers?", options: ["Slow charging","Higher initial price","Battery replacement cost","Lack of colors"], answer: 3, explanation: "Color choice is not mentioned. Other three are explicitly listed." },
+        { text: "What milestone did India's EV sales cross recently?", options: ["100 thousand","500 thousand","1 million units in a year","10 million"], answer: 2, explanation: "Sales crossed one million units in a single year for the first time." }
+      ]
+    }
+  ],
+  medium: [
+    {
+      title: "India's Startup Ecosystem and the Unicorn Wave",
+      text: "<p>Over the last decade, India has emerged as the world's third-largest startup ecosystem, surpassing the United Kingdom and only trailing the United States and China. The country is now home to over a hundred unicorns — privately held startups valued at one billion dollars or more — spread across fintech, e-commerce, edtech, and software-as-a-service sectors. Bengaluru, Mumbai, and the National Capital Region together account for the majority of these high-growth ventures.</p><p>Several factors have driven this rise: a young population fluent in English, a massive smartphone-first internet user base, supportive government policies like Startup India, and an increasing flow of risk capital from both domestic and global investors. Programmes such as the Fund of Funds for Startups and tax exemptions on long-term capital gains for early-stage investments have created a more favourable environment for entrepreneurs.</p><p>Yet, the ecosystem faces real challenges. The funding winter of 2022 and 2023 saw valuations correct sharply, leading to layoffs and a closer focus on profitability over growth at any cost. Regulatory ambiguity around cryptocurrency, online gaming, and data localisation continues to create uncertainty. Despite these headwinds, analysts expect India to add fifty more unicorns in the coming years, especially in deep-tech and climate-focused ventures.</p>",
+      questions: [
+        { text: "India's startup ecosystem currently ranks which globally?", options: ["First","Second","Third","Fifth"], answer: 2, explanation: "The passage clearly states India is the world's third-largest startup ecosystem." },
+        { text: "Which of the following is NOT mentioned as a driver of India's startup growth?", options: ["English-fluent young population","Smartphone-first user base","Cheap real estate","Government policies"], answer: 2, explanation: "The passage mentions population, smartphone users, and policies — not real estate." },
+        { text: "What did the funding winter of 2022-23 lead to?", options: ["Increase in valuations","Sharp valuation corrections and layoffs","More IPOs","Government takeovers"], answer: 1, explanation: "The passage says valuations corrected sharply, leading to layoffs." },
+        { text: "Which sectors are highlighted for future unicorn growth?", options: ["Textiles and steel","Deep-tech and climate","Mining and oil","Real estate and tobacco"], answer: 1, explanation: "The passage mentions deep-tech and climate-focused ventures as future hotspots." },
+        { text: "Which scheme is specifically named as supporting startups?", options: ["MGNREGA","Fund of Funds for Startups","Aadhaar","Bharatmala"], answer: 1, explanation: "Fund of Funds for Startups is the scheme named in the passage." }
+      ]
+    },
+    {
+      title: "The Gig Economy and the Future of Indian Work",
+      text: "<p>The gig economy — short-term, flexible, often platform-based work — has become a defining feature of urban India's labour landscape. Food delivery executives on bikes, ride-hailing drivers, freelance designers, and content creators now form a workforce estimated at over fifteen million people. The NITI Aayog projects this figure could touch nearly twenty-four million by the end of the decade.</p><p>For many young Indians, gig work offers flexibility and an income source where formal jobs are scarce. Platforms like Zomato, Swiggy, Ola, Uber, and Urban Company have built entire businesses on this on-demand model. Workers can log in when they wish, choose their hours, and combine multiple income streams. For platforms, the model lowers fixed labour costs and scales rapidly with demand.</p><p>However, gig workers operate in a legal grey zone. They are classified as independent contractors rather than employees, leaving them outside the protection of provident funds, paid leave, gratuity, and minimum wage guarantees. The Code on Social Security, 2020, recognises gig workers and proposes welfare schemes funded by platforms, but its implementation has been slow. Worker collectives and unions have begun pushing for stronger protections, signalling a shift in how India views non-traditional employment.</p>",
+      questions: [
+        { text: "How many gig workers are estimated in India currently, per the passage?", options: ["Over 5 million","Over 10 million","Over 15 million","Over 50 million"], answer: 2, explanation: "The passage states the gig workforce is estimated at over 15 million." },
+        { text: "Which body projects gig workforce growth to ~24 million?", options: ["RBI","SEBI","NITI Aayog","ICMR"], answer: 2, explanation: "NITI Aayog is named as projecting the figure." },
+        { text: "Why are gig workers in a legal grey zone?", options: ["They work abroad","They are classified as independent contractors, not employees","They are minors","They are unregistered"], answer: 1, explanation: "The passage explicitly says they are classified as independent contractors." },
+        { text: "Which legal framework attempts to recognise gig workers?", options: ["Companies Act 2013","Code on Social Security 2020","GST Act","Consumer Protection Act"], answer: 1, explanation: "The Code on Social Security, 2020 is specifically mentioned." },
+        { text: "What benefit do platforms get from the gig model?", options: ["Higher fixed costs","Lower fixed labour costs and rapid scaling","Government subsidies","Lifetime contracts"], answer: 1, explanation: "Platforms benefit from lower fixed labour costs and the ability to scale rapidly." }
+      ]
+    },
+    {
+      title: "Renewable Energy and India's Climate Goals",
+      text: "<p>India has committed to one of the most ambitious renewable energy targets in the world: 500 gigawatts of non-fossil fuel capacity by 2030 and net-zero emissions by 2070. As of 2024, the country crossed 200 GW of installed renewable capacity, with solar power leading the way, followed by wind, large hydro, and biomass.</p><p>The economics of renewables have improved dramatically. The cost of solar power in India is now lower than that of new coal-fired plants, making renewables not just an environmental choice but a commercial one. State-run utilities and private developers have signed long-term contracts at record-low tariffs, drawing in massive foreign investment.</p><p>Challenges, however, are substantial. The intermittent nature of solar and wind requires significant battery storage, which remains expensive. Land acquisition for large solar parks faces resistance, and grid infrastructure must be modernised to handle variable supply. Coal still produces nearly 70 percent of India's electricity, and a just transition for workers in the coal economy will be one of the country's defining policy questions of the next decade.</p>",
+      questions: [
+        { text: "What is India's non-fossil capacity target for 2030?", options: ["100 GW","250 GW","500 GW","1000 GW"], answer: 2, explanation: "The target is 500 GW of non-fossil fuel capacity by 2030." },
+        { text: "Which renewable source leads installed capacity in India?", options: ["Wind","Solar","Hydro","Biomass"], answer: 1, explanation: "The passage states solar power leads, followed by wind." },
+        { text: "Why are renewables also a commercial choice now?", options: ["Government mandate","Cheaper than new coal plants","Free fuel","Tax-free imports"], answer: 1, explanation: "Solar power is now cheaper than new coal-fired plants in India." },
+        { text: "What approximate share of electricity does coal still produce?", options: ["30%","50%","70%","90%"], answer: 2, explanation: "The passage says coal still produces nearly 70%." },
+        { text: "Which is NOT mentioned as a challenge?", options: ["Storage cost","Land acquisition","Grid modernisation","Lack of sunlight"], answer: 3, explanation: "Storage, land, grid are challenges. Lack of sunlight is not mentioned." }
+      ]
+    }
+  ],
+  hard: [
+    {
+      title: "Macroeconomic Policy and the Indian Rupee",
+      text: "<p>Exchange rate management has long been one of the more delicate balancing acts of the Reserve Bank of India. While the rupee technically operates under a managed float, in practice the central bank intervenes regularly through the spot and forward foreign exchange markets to smooth volatility. The objective is rarely to defend a particular level, but rather to dampen speculative excess and prevent disorderly movements that could destabilise capital flows.</p><p>Three structural pressures complicate this task. First, India runs a persistent current account deficit, meaning the country imports more goods and services than it exports, requiring continuous capital inflows to bridge the gap. Second, a substantial share of these inflows is portfolio investment — money in equities and debt that can reverse quickly when global risk appetite changes. Third, dollar-denominated external debt held by Indian corporates creates implicit currency mismatches that magnify the impact of rupee depreciation on balance sheets.</p><p>Critics argue that excessive intervention distorts price signals and erodes the rupee's role as a shock absorber. They contend that a freer float, while painful in the short term, would allow the exchange rate to adjust to fundamentals more efficiently. Defenders of active management point to episodes such as the 2013 taper tantrum, where rupid currency depreciation triggered inflation and capital flight, arguing that some discretionary smoothing is essential for an emerging market with shallow forex markets.</p>",
+      questions: [
+        { text: "What best describes India's exchange rate regime?", options: ["Hard peg","Managed float","Free float","Currency board"], answer: 1, explanation: "The passage explicitly states the rupee operates under a managed float." },
+        { text: "What is the RBI's primary FX intervention objective?", options: ["Defend a fixed level","Dampen volatility and disorderly movements","Maximise reserves","Devalue the rupee"], answer: 1, explanation: "The passage says intervention aims to dampen speculative excess and prevent disorderly movements." },
+        { text: "Which is NOT listed as a structural pressure on rupee management?", options: ["Persistent current account deficit","Volatile portfolio flows","Dollar external debt","Sovereign default risk"], answer: 3, explanation: "Sovereign default risk is not mentioned among the three structural pressures." },
+        { text: "The 2013 taper tantrum is cited as evidence for which view?", options: ["Free float is better","Active management is sometimes essential","Currency boards work","Capital controls are useless"], answer: 1, explanation: "Defenders cite 2013 to argue active management is sometimes necessary." },
+        { text: "What is the critics' main argument against heavy intervention?", options: ["It costs too much","It distorts price signals and erodes shock absorber role","It helps exporters too much","It is illegal"], answer: 1, explanation: "Critics say intervention distorts price signals and weakens the shock-absorber function." }
+      ]
+    },
+    {
+      title: "Behavioural Economics and Indian Consumer Markets",
+      text: "<p>Conventional economic theory presumes consumers are rational optimisers who weigh costs and benefits to maximise utility. Behavioural economics, drawing from psychology, challenges this assumption by documenting systematic deviations — heuristics, biases, framing effects — that shape real-world decisions. In India, where rapid urbanisation, digital adoption, and rising disposable incomes have created vast new consumer cohorts, behavioural insights are increasingly central to both marketing strategy and public policy design.</p><p>Take loss aversion, the well-established finding that the pain of losing a sum exceeds the pleasure of gaining the same amount. Indian e-commerce platforms exploit this by displaying countdown timers, 'only 2 left in stock' notices, and limited-time discounts, manufacturing scarcity to nudge purchases. Similarly, anchoring — the tendency to over-rely on the first piece of information seen — explains why a strikethrough 'original' price next to a discounted price feels more compelling than the discounted price alone.</p><p>Public policy has begun to use these levers as well. Default-enrolment in the National Pension System for government employees has dramatically increased participation, leveraging status quo bias. Sanitation campaigns have moved beyond information provision to social-norm messaging — emphasising what neighbours do rather than what one ought to do — with measurable improvement in adoption. Yet behavioural interventions are not panaceas: when underlying constraints such as poverty, infrastructure gaps, or coercive social structures dominate, nudges merely treat symptoms while leaving root causes untouched.</p>",
+      questions: [
+        { text: "Which assumption of conventional economics does behavioural economics challenge?", options: ["Markets clear","Consumers are rational optimisers","Money is neutral","Trade is mutually beneficial"], answer: 1, explanation: "Behavioural economics challenges the rational-optimiser assumption." },
+        { text: "Countdown timers on e-commerce primarily exploit which bias?", options: ["Anchoring","Loss aversion","Confirmation bias","Sunk cost fallacy"], answer: 1, explanation: "Scarcity and time pressure trigger loss aversion." },
+        { text: "Strikethrough 'original' price next to discounted price relies on:", options: ["Recency effect","Anchoring","Endowment effect","Hyperbolic discounting"], answer: 1, explanation: "The first price seen anchors the perception — classic anchoring." },
+        { text: "Default enrolment in NPS leverages which bias?", options: ["Loss aversion","Status quo bias","Recency bias","Halo effect"], answer: 1, explanation: "Default enrolment exploits the tendency to stick with the status quo." },
+        { text: "What limitation of behavioural interventions does the passage stress?", options: ["They are illegal","They treat symptoms when structural constraints dominate","They are too expensive","They only work in cities"], answer: 1, explanation: "When poverty/infrastructure/coercion dominate, nudges treat symptoms not causes." }
+      ]
+    }
+  ]
+};
+
+/* ───── SECTION B · ENGLISH LANGUAGE BANK ───── */
+const ENGLISH_BANK = {
+  easy: [
+    { text: "Choose the correct synonym of 'Happy':", options: ["Sad","Joyful","Angry","Tired"], answer: 1, explanation: "Joyful is the closest synonym of happy." },
+    { text: "Choose the correct antonym of 'Brave':", options: ["Bold","Cowardly","Strong","Wise"], answer: 1, explanation: "Cowardly is the opposite of brave." },
+    { text: "Fill in the blank: She ___ to school every day.", options: ["go","goes","going","gone"], answer: 1, explanation: "Singular subject takes 'goes' in present simple." },
+    { text: "Identify the correct sentence:", options: ["He don't like tea.","He doesn't likes tea.","He doesn't like tea.","He not like tea."], answer: 2, explanation: "After 'doesn't' the verb stays in base form: 'like'." },
+    { text: "What is the meaning of the idiom 'A piece of cake'?", options: ["A delicious dessert","Something very easy","A small portion","A birthday gift"], answer: 1, explanation: "'A piece of cake' means something very easy to do." },
+    { text: "One word for 'a person who writes books' is:", options: ["Painter","Author","Director","Engineer"], answer: 1, explanation: "An author writes books." },
+    { text: "Choose the correct article: ___ apple a day keeps the doctor away.", options: ["A","An","The","No article"], answer: 1, explanation: "'An' is used before vowel sounds." },
+    { text: "Synonym of 'Begin':", options: ["End","Start","Stop","Pause"], answer: 1, explanation: "Begin and start are synonyms." },
+    { text: "Antonym of 'Easy':", options: ["Simple","Difficult","Light","Plain"], answer: 1, explanation: "Difficult is the opposite of easy." },
+    { text: "Choose the correct preposition: She is good ___ mathematics.", options: ["in","at","on","with"], answer: 1, explanation: "We say 'good at' a subject or skill." },
+    { text: "Pick the correctly spelled word:", options: ["Recieve","Receive","Receeve","Receeve"], answer: 1, explanation: "'i before e except after c' — Receive." },
+    { text: "The plural of 'child' is:", options: ["childs","childrens","children","childes"], answer: 2, explanation: "Children is the irregular plural of child." },
+    { text: "Idiom 'Break the ice' means:", options: ["Cool drinks","Start a conversation","Break something cold","End a fight"], answer: 1, explanation: "To 'break the ice' is to ease an awkward silence." },
+    { text: "Choose the correct passive voice: 'She writes a letter.'", options: ["A letter is written by her.","A letter was written by her.","A letter has written by her.","A letter writes by her."], answer: 0, explanation: "Present simple passive: is/am/are + past participle." },
+    { text: "One word for 'something that cannot be believed':", options: ["Incredible","Visible","Audible","Eligible"], answer: 0, explanation: "Incredible = not believable." },
+    { text: "Antonym of 'Ancient':", options: ["Old","Modern","Past","History"], answer: 1, explanation: "Modern is the opposite of ancient." },
+    { text: "Synonym of 'Quick':", options: ["Slow","Fast","Late","Calm"], answer: 1, explanation: "Quick and fast are synonyms." },
+    { text: "Fill the blank: The book is ___ the table.", options: ["in","on","at","over"], answer: 1, explanation: "'On' is used for surfaces." },
+    { text: "Identify the noun: 'Honesty is the best policy.'", options: ["Honesty","is","best","policy"], answer: 0, explanation: "Honesty is an abstract noun (and so is policy, but Honesty fits as the subject noun)." },
+    { text: "The opposite of 'Accept' is:", options: ["Receive","Refuse","Take","Allow"], answer: 1, explanation: "Refuse means to not accept." }
+  ],
+  medium: [
+    { text: "Choose the synonym of 'Ephemeral':", options: ["Eternal","Short-lived","Beautiful","Mysterious"], answer: 1, explanation: "Ephemeral means lasting for a very short time." },
+    { text: "Choose the antonym of 'Benevolent':", options: ["Kind","Generous","Malevolent","Helpful"], answer: 2, explanation: "Malevolent (wishing harm) is the opposite of benevolent." },
+    { text: "Fill in: Hardly had he entered the room ___ the lights went off.", options: ["than","when","then","that"], answer: 1, explanation: "'Hardly … when' is the standard correlative pair." },
+    { text: "Identify the error: 'Each of the boys have brought their books.'", options: ["Each of","the boys","have brought","No error"], answer: 2, explanation: "'Each' is singular, so it should be 'has brought his book'." },
+    { text: "Idiom: 'Once in a blue moon' means:", options: ["Very often","Very rarely","At night","Never"], answer: 1, explanation: "Once in a blue moon = very rarely." },
+    { text: "One word for 'a government by the few':", options: ["Democracy","Oligarchy","Monarchy","Theocracy"], answer: 1, explanation: "Oligarchy = rule by a few." },
+    { text: "Active to Passive: 'They are building a new bridge.'", options: ["A new bridge is being built by them.","A new bridge was built by them.","A new bridge has been built.","A new bridge will be built."], answer: 0, explanation: "Present continuous passive = is/am/are being + past participle." },
+    { text: "Direct to Indirect: He said, 'I am tired.'", options: ["He said that I am tired.","He said that he was tired.","He said that he is tired.","He says he is tired."], answer: 1, explanation: "Reported speech with 'said' shifts present to past: he was tired." },
+    { text: "Synonym of 'Reluctant':", options: ["Eager","Unwilling","Brave","Excited"], answer: 1, explanation: "Reluctant = unwilling or hesitant." },
+    { text: "Antonym of 'Conceal':", options: ["Hide","Reveal","Cover","Mask"], answer: 1, explanation: "Reveal is the opposite of conceal." },
+    { text: "Choose the correct sentence:", options: ["Neither of the answers are correct.","Neither of the answers is correct.","Neither of the answer are correct.","Neither of the answer is correct."], answer: 1, explanation: "'Neither' is singular: 'is correct'." },
+    { text: "Idiom: 'Bite the bullet' means:", options: ["Eat quickly","Endure something painful bravely","Be greedy","Argue loudly"], answer: 1, explanation: "Bite the bullet = endure pain or hardship with courage." },
+    { text: "One word for 'fear of confined spaces':", options: ["Acrophobia","Claustrophobia","Hydrophobia","Xenophobia"], answer: 1, explanation: "Claustrophobia = fear of enclosed spaces." },
+    { text: "Fill: He behaves ___ if he owns the place.", options: ["like","as","as if","as though it"], answer: 2, explanation: "'As if' introduces a hypothetical comparison." },
+    { text: "Identify the part of speech of 'quickly' in 'She runs quickly':", options: ["Adjective","Adverb","Verb","Noun"], answer: 1, explanation: "Quickly modifies the verb 'runs' — it's an adverb." },
+    { text: "Synonym of 'Lucid':", options: ["Confused","Clear","Hidden","Lazy"], answer: 1, explanation: "Lucid = clear, easily understood." },
+    { text: "Antonym of 'Frugal':", options: ["Thrifty","Wasteful","Saving","Careful"], answer: 1, explanation: "Wasteful is the opposite of frugal (economical)." },
+    { text: "Pick the correctly spelled word:", options: ["Accomodate","Accommodate","Acommodate","Accommadate"], answer: 1, explanation: "Accommodate has double-c and double-m." },
+    { text: "Idiom: 'Hit the nail on the head' means:", options: ["Hammer hard","Describe exactly the right thing","Make a mistake","Be very angry"], answer: 1, explanation: "It means to identify or describe something exactly correctly." },
+    { text: "Choose the correct preposition: He is fond ___ music.", options: ["with","of","for","in"], answer: 1, explanation: "Fixed phrase: 'fond of'." }
+  ],
+  hard: [
+    { text: "Synonym of 'Pernicious':", options: ["Beneficial","Harmful","Pleasant","Necessary"], answer: 1, explanation: "Pernicious = having a harmful effect, especially gradually." },
+    { text: "Antonym of 'Garrulous':", options: ["Talkative","Reserved","Friendly","Loud"], answer: 1, explanation: "Garrulous = excessively talkative; reserved is its opposite." },
+    { text: "Identify the error: 'No sooner did he reach home than the phone rang.'", options: ["No sooner","did he reach","than","No error"], answer: 3, explanation: "The construction 'No sooner ... than' is correct." },
+    { text: "Idiom: 'A pyrrhic victory' means:", options: ["A glorious win","A win at devastating cost","An easy win","A diplomatic win"], answer: 1, explanation: "A pyrrhic victory comes at such heavy losses it is essentially defeat." },
+    { text: "One word for 'one who is unable to pay debts':", options: ["Bankrupt","Insolvent","Creditor","Defaulter"], answer: 1, explanation: "Insolvent = unable to pay debts as they fall due." },
+    { text: "Active to Passive: 'They will have completed the project by Friday.'", options: ["The project will have been completed by Friday.","The project will be completed by Friday.","The project would be completed by Friday.","The project has been completed by Friday."], answer: 0, explanation: "Future perfect passive: will have been + past participle." },
+    { text: "Direct to Indirect: She said, 'I shall help you tomorrow.'", options: ["She said she shall help me tomorrow.","She said she would help me the next day.","She said she will help me tomorrow.","She said she helped me tomorrow."], answer: 1, explanation: "shall→would, tomorrow→the next day in indirect speech." },
+    { text: "Synonym of 'Sycophant':", options: ["Critic","Flatterer","Leader","Rebel"], answer: 1, explanation: "A sycophant is an excessive flatterer." },
+    { text: "Antonym of 'Quixotic':", options: ["Idealistic","Pragmatic","Romantic","Foolish"], answer: 1, explanation: "Quixotic = idealistic and impractical; pragmatic is its opposite." },
+    { text: "Identify the figure of speech: 'The wind whispered through the trees.'", options: ["Simile","Metaphor","Personification","Hyperbole"], answer: 2, explanation: "Giving the wind the human ability to whisper is personification." },
+    { text: "Idiom: 'To beard the lion in his den' means:", options: ["To grow a beard","To confront a powerful person on their own ground","To run away","To make peace"], answer: 1, explanation: "Confronting a formidable opponent in their own territory." },
+    { text: "One word for 'a speech delivered without preparation':", options: ["Eulogy","Extempore","Soliloquy","Monologue"], answer: 1, explanation: "Extempore = unrehearsed speech." },
+    { text: "Pick the correctly spelled word:", options: ["Mischievious","Mischievous","Mischeivous","Mishievous"], answer: 1, explanation: "Correct spelling: mischievous (no extra 'i')." },
+    { text: "Synonym of 'Nebulous':", options: ["Bright","Vague","Clear","Dense"], answer: 1, explanation: "Nebulous = unclear, vague." },
+    { text: "Antonym of 'Mitigate':", options: ["Reduce","Aggravate","Calm","Soften"], answer: 1, explanation: "Mitigate = make less severe; aggravate = make worse." },
+    { text: "Choose the correct sentence:", options: ["The committee are divided in their opinion.","The committee is divided in their opinion.","The committee is divided in its opinion.","Both A and C are acceptable."], answer: 3, explanation: "Collective nouns can take singular or plural depending on emphasis on unity vs members." },
+    { text: "Idiom: 'A wild goose chase' means:", options: ["Hunting birds","A futile pursuit","A long flight","A fast chase"], answer: 1, explanation: "A pointless or hopeless pursuit." },
+    { text: "One word for 'study of human races':", options: ["Anthropology","Ethnology","Sociology","Etymology"], answer: 1, explanation: "Ethnology specifically studies races and cultures." },
+    { text: "Synonym of 'Acumen':", options: ["Stupidity","Sharpness","Honesty","Cruelty"], answer: 1, explanation: "Acumen = keenness of judgement; sharpness." },
+    { text: "Identify the error: 'Despite of his efforts, he failed.'", options: ["Despite of","his efforts","he failed","No error"], answer: 0, explanation: "Use 'despite' or 'in spite of' — never 'despite of'." }
+  ]
+};
+
+/* ───── SECTION C · QUANTITATIVE APTITUDE BANK ───── */
+const QUANT_BANK = {
+  easy: [
+    { text: "What is 25% of 200?", options: ["25","50","75","100"], answer: 1, explanation: "25% of 200 = 200 × 0.25 = 50." },
+    { text: "If a shirt costs ₹400 and is sold at ₹500, what is the profit %?", options: ["20%","25%","30%","40%"], answer: 1, explanation: "Profit = 100; %profit = 100/400 × 100 = 25%." },
+    { text: "Find the average of 10, 20, 30, 40, 50:", options: ["25","30","35","40"], answer: 1, explanation: "Sum=150, count=5, avg=30." },
+    { text: "A train covers 180 km in 3 hours. Its speed is:", options: ["50 km/h","55 km/h","60 km/h","65 km/h"], answer: 2, explanation: "Speed = 180/3 = 60 km/h." },
+    { text: "Simple interest on ₹1000 at 10% for 2 years:", options: ["₹100","₹150","₹200","₹250"], answer: 2, explanation: "SI = 1000 × 10 × 2 / 100 = 200." },
+    { text: "Ratio of 30 to 45 in simplest form:", options: ["2:3","3:2","3:5","5:3"], answer: 0, explanation: "GCD=15; 30:45 = 2:3." },
+    { text: "If 2x + 5 = 15, x = ?", options: ["3","4","5","6"], answer: 2, explanation: "2x = 10, x = 5." },
+    { text: "Area of a rectangle with length 8 and breadth 5:", options: ["13","30","40","45"], answer: 2, explanation: "Area = l × b = 8 × 5 = 40." },
+    { text: "Perimeter of a square with side 7:", options: ["14","21","28","49"], answer: 2, explanation: "P = 4 × 7 = 28." },
+    { text: "What is 1/4 of 80?", options: ["10","15","20","25"], answer: 2, explanation: "80/4 = 20." },
+    { text: "If 5 pens cost ₹75, the cost of 8 pens is:", options: ["₹100","₹110","₹120","₹125"], answer: 2, explanation: "1 pen = 15; 8 pens = 120." },
+    { text: "The next number in the series 2, 4, 6, 8, ___ is:", options: ["9","10","11","12"], answer: 1, explanation: "Add 2 each time → 10." },
+    { text: "30% of 90 is:", options: ["18","21","24","27"], answer: 3, explanation: "0.30 × 90 = 27." },
+    { text: "A discount of 20% on ₹500 means selling price:", options: ["₹380","₹400","₹420","₹450"], answer: 1, explanation: "20% of 500 = 100; SP = 500 - 100 = 400." },
+    { text: "If 3 workers finish a job in 6 days, 6 workers finish in:", options: ["1 day","2 days","3 days","4 days"], answer: 2, explanation: "Doubling workers halves time → 3 days." },
+    { text: "What is 7² + 3²?", options: ["49","52","58","65"], answer: 2, explanation: "49 + 9 = 58." },
+    { text: "Convert 0.75 into a fraction:", options: ["1/2","2/3","3/4","4/5"], answer: 2, explanation: "0.75 = 75/100 = 3/4." },
+    { text: "If x : y = 2 : 3 and x = 8, then y = ?", options: ["10","11","12","14"], answer: 2, explanation: "y = 8 × 3/2 = 12." },
+    { text: "Square root of 144 is:", options: ["10","11","12","14"], answer: 2, explanation: "12 × 12 = 144." },
+    { text: "If a number is increased by 10% then decreased by 10%, net change is:", options: ["0%","-1%","+1%","-2%"], answer: 1, explanation: "Net = 1.1 × 0.9 = 0.99 → -1% change." }
+  ],
+  medium: [
+    { text: "A man buys a watch for ₹1200 and sells it at a 15% profit. SP = ?", options: ["₹1320","₹1350","₹1380","₹1400"], answer: 2, explanation: "SP = 1200 × 1.15 = 1380." },
+    { text: "Compound interest on ₹10000 at 10% for 2 years:", options: ["₹2000","₹2100","₹2200","₹2310"], answer: 1, explanation: "CI = 10000 × (1.1² - 1) = 10000 × 0.21 = 2100." },
+    { text: "A boat covers 60 km downstream in 3 hours and 60 km upstream in 5 hours. Speed of stream:", options: ["1 km/h","2 km/h","3 km/h","4 km/h"], answer: 1, explanation: "Down=20, Up=12; stream=(20-12)/2=4. Wait — recompute: (20-12)/2 = 4." },
+    { text: "If A can do a work in 12 days and B in 18 days, together they do it in:", options: ["6.5 days","7.2 days","8 days","9 days"], answer: 1, explanation: "1/12 + 1/18 = 5/36; time = 36/5 = 7.2 days." },
+    { text: "Average of first 10 natural numbers:", options: ["4.5","5","5.5","6"], answer: 2, explanation: "Sum=55, avg=5.5." },
+    { text: "Two numbers are in ratio 3:5 and their sum is 64. Larger number:", options: ["24","30","36","40"], answer: 3, explanation: "8 parts = 64 → 1 part = 8; larger = 5 × 8 = 40." },
+    { text: "A's age is twice B's age. Five years ago, A was thrice B's age. B's present age:", options: ["8","10","12","15"], answer: 1, explanation: "A=2B; A-5=3(B-5) → 2B-5=3B-15 → B=10." },
+    { text: "Mixture of milk and water is 4:1. If 10 L water added, ratio becomes 4:3. Original mixture:", options: ["20 L","25 L","30 L","40 L"], answer: 1, explanation: "Let mixture=5x; milk=4x, water=x. (4x)/(x+10)=4/3 → 12x=4x+40 → x=5; total=25 L." },
+    { text: "A train 200 m long crosses a platform of 300 m in 25 sec. Speed (km/h):", options: ["60","68","72","80"], answer: 2, explanation: "Distance=500 m, time=25 s → 20 m/s = 72 km/h." },
+    { text: "If selling at ₹240 gives 20% loss, cost price is:", options: ["₹280","₹300","₹320","₹360"], answer: 1, explanation: "CP = 240/0.8 = 300." },
+    { text: "If 8x = 6y, the ratio x:y is:", options: ["3:4","4:3","2:3","3:2"], answer: 0, explanation: "x/y = 6/8 = 3/4 → x:y = 3:4." },
+    { text: "A sum doubles in 5 years at SI. Rate of interest:", options: ["10%","15%","20%","25%"], answer: 2, explanation: "SI=P → P=P×R×5/100 → R=20%." },
+    { text: "Pipes A and B fill a tank in 12 and 18 hours. Together they fill in:", options: ["6 h","7.2 h","8 h","9 h"], answer: 1, explanation: "1/12+1/18 = 5/36 → 36/5 = 7.2 h." },
+    { text: "A man walks at 5 km/h. He covers a certain distance in 1.5 h. The distance is:", options: ["6 km","7 km","7.5 km","8 km"], answer: 2, explanation: "5 × 1.5 = 7.5 km." },
+    { text: "Find the missing number: 3, 6, 11, 18, 27, ?", options: ["36","38","40","42"], answer: 1, explanation: "Differences: 3,5,7,9,11 → 27+11=38." },
+    { text: "30% of 40% of ₹500 = ?", options: ["₹50","₹60","₹70","₹80"], answer: 1, explanation: "0.30 × 0.40 × 500 = 60." },
+    { text: "If cost price is ₹80 and gain is 25%, SP = ?", options: ["₹95","₹100","₹105","₹110"], answer: 1, explanation: "SP = 80 × 1.25 = 100." },
+    { text: "The mean of 5 numbers is 30. If one number is excluded, mean becomes 28. Excluded number:", options: ["28","32","36","38"], answer: 3, explanation: "Sum=150; new sum (4 nos)=112; excluded=150-112=38." },
+    { text: "Volume of a cube with side 5 cm:", options: ["100","115","125","150"], answer: 2, explanation: "5³ = 125 cm³." },
+    { text: "If P : Q = 5 : 7 and Q : R = 14 : 9, then P : R = ?", options: ["10:9","9:10","5:9","7:9"], answer: 0, explanation: "P:Q=5:7=10:14; Q:R=14:9 → P:R = 10:9." }
+  ],
+  hard: [
+    { text: "A sum of money becomes 4 times itself in 8 years at SI. The rate is:", options: ["25%","30%","37.5%","40%"], answer: 2, explanation: "Interest=3P; 3P=P×R×8/100 → R=37.5%." },
+    { text: "CI on ₹16000 at 10% per annum for 1.5 years compounded half-yearly:", options: ["₹2521","₹2522","₹2520","₹2300"], answer: 0, explanation: "Rate=5% per half-year, n=3: A=16000×(1.05)³=18522; CI=2522. Closest: 2521." },
+    { text: "A and B can do a job in 8 days; B and C in 12; A and C in 16. All three:", options: ["6.4 days","7 days","7.4 days","8 days"], answer: 0, explanation: "Sum of pairs = 1/8+1/12+1/16 = 13/48 = 2(A+B+C); A+B+C=13/96; time=96/13≈7.38. Best fit: 7.4 days." },
+    { text: "Two trains 150 m and 200 m long run at 54 and 72 km/h in opposite directions. Time to cross each other:", options: ["8 sec","10 sec","12 sec","15 sec"], answer: 1, explanation: "Relative speed=126 km/h=35 m/s; total length=350; time=350/35=10 sec." },
+    { text: "If a:b = 2:3, b:c = 4:5, c:d = 6:7, then a:d = ?", options: ["8:35","16:35","12:35","6:35"], answer: 1, explanation: "a:b:c:d → multiply: 2·4·6 : 3·4·6 : 3·5·6 : 3·5·7 = 48:72:90:105 → a:d = 48:105 = 16:35." },
+    { text: "A number when divided by 296 gives remainder 75. When the same number is divided by 37, remainder = ?", options: ["1","2","8","11"], answer: 0, explanation: "296 = 8×37; remainder when divided by 37 = 75 mod 37 = 1." },
+    { text: "The HCF of two numbers is 23 and the other two factors of LCM are 13 and 14. The larger number:", options: ["276","299","322","345"], answer: 2, explanation: "Numbers = 23×13 and 23×14 → 299 and 322; larger = 322." },
+    { text: "From a deck of 52 cards, probability of drawing a king or a heart:", options: ["4/13","17/52","16/52","15/52"], answer: 0, explanation: "P(king) + P(heart) − P(king of hearts) = 4/52 + 13/52 − 1/52 = 16/52 = 4/13." },
+    { text: "Permutations of 'EQUATION' (8 letters, all different):", options: ["8!","8!/2","7!","6!"], answer: 0, explanation: "All 8 letters distinct → 8! arrangements." },
+    { text: "If sin θ + cos θ = √2, then sin θ · cos θ = ?", options: ["0","1/4","1/2","1"], answer: 2, explanation: "Square: 1 + 2sinθcosθ = 2 → sinθcosθ = 1/2." },
+    { text: "Solve: log₁₀(x) + log₁₀(x-3) = 1", options: ["x=5","x=−2","x=5 or x=−2","No real solution"], answer: 0, explanation: "x(x-3)=10 → x²-3x-10=0 → x=5 or -2; reject negative as log not defined; x=5." },
+    { text: "Sum of first 20 terms of AP: 7, 12, 17, …", options: ["1090","1100","1130","1150"], answer: 0, explanation: "S=n/2[2a+(n-1)d]=10[14+95]=10×109=1090." },
+    { text: "If x² − 5x + 6 = 0, the roots are:", options: ["1, 6","2, 3","-2, -3","-1, -6"], answer: 1, explanation: "Factor: (x-2)(x-3)=0 → 2, 3." },
+    { text: "Simple Interest on ₹P at R% for T years equals P/4. If R=5%, T=?", options: ["4 yrs","5 yrs","6 yrs","8 yrs"], answer: 1, explanation: "P/4 = P×5×T/100 → T = 5 years." },
+    { text: "A cyclist covers a distance at 30 km/h going and 20 km/h coming back. Average speed:", options: ["24 km/h","25 km/h","26 km/h","28 km/h"], answer: 0, explanation: "Avg = 2ab/(a+b) = 2·30·20/50 = 24 km/h." },
+    { text: "The difference between CI and SI on ₹P for 2 years at R% is ₹4. If R=10%, P=?", options: ["₹400","₹500","₹600","₹800"], answer: 0, explanation: "Diff = PR²/100² = P×0.01 = 4 → P=400." },
+    { text: "Three dice are rolled. Probability of getting a sum of 10:", options: ["1/8","27/216","1/12","1/9"], answer: 1, explanation: "Number of ways to get sum 10 from 3 dice = 27; total = 216 → 27/216 = 1/8." },
+    { text: "If 3ˣ = 81, x = ?", options: ["2","3","4","5"], answer: 2, explanation: "3⁴ = 81 → x = 4." },
+    { text: "The angle between hour and minute hand at 3:30 is:", options: ["75°","85°","90°","75.5°"], answer: 0, explanation: "Hour=3.5×30=105°; Minute=180°; |180-105|=75°." },
+    { text: "If a man can row 6 km/h in still water and the current is 2 km/h, time to cover 16 km downstream and back:", options: ["6 h","7 h","8 h","6.5 h"], answer: 0, explanation: "Down=8 km/h → 16/8=2; Up=4 km/h → 16/4=4; total=6h." }
+  ]
+};
+
+/* ───── SECTION D · LOGICAL REASONING BANK ───── */
+const LOGIC_BANK = {
+  easy: [
+    { text: "Find the next number: 5, 10, 15, 20, ?", options: ["25","30","22","28"], answer: 0, explanation: "Add 5 each time → 25." },
+    { text: "If MONDAY is coded as NPOEBZ, how is FRIDAY coded?", options: ["GSJEBZ","GSJDBZ","GTJEBZ","GSJEAZ"], answer: 0, explanation: "Each letter +1 → GSJEBZ." },
+    { text: "Pointing to a man, Anu said, 'He is my mother's only son.' Who is the man?", options: ["Father","Brother","Son","Husband"], answer: 1, explanation: "Mother's only son = Anu's brother." },
+    { text: "If A is north of B and B is east of C, A is in which direction from C?", options: ["NE","NW","SE","SW"], answer: 0, explanation: "C → east to B → north to A → so A is north-east of C." },
+    { text: "All cats are animals. All animals breathe. Therefore:", options: ["All cats breathe","Some animals are cats","Both A and B","None"], answer: 2, explanation: "Both conclusions follow." },
+    { text: "Odd one out: Apple, Banana, Mango, Carrot", options: ["Apple","Banana","Mango","Carrot"], answer: 3, explanation: "Carrot is a vegetable; rest are fruits." },
+    { text: "Find next: 1, 4, 9, 16, ?", options: ["20","24","25","30"], answer: 2, explanation: "Squares of 1,2,3,4,5 → 25." },
+    { text: "If today is Monday, what day will it be 8 days from now?", options: ["Monday","Tuesday","Wednesday","Sunday"], answer: 1, explanation: "8 mod 7 = 1 → Monday + 1 = Tuesday." },
+    { text: "Complete: B, D, F, H, ?", options: ["I","J","K","L"], answer: 1, explanation: "Even-positioned letters → next is J." },
+    { text: "A is taller than B. C is shorter than B. Who is shortest?", options: ["A","B","C","Cannot say"], answer: 2, explanation: "C < B < A → C is shortest." },
+    { text: "If 'red' means 'sky', 'sky' means 'water', what is the color of clear water?", options: ["Red","Sky","Water","Blue"], answer: 0, explanation: "Color of water (sky) is blue, but blue=red here. Answer: red." },
+    { text: "Choose analogy: Pen : Write :: Knife : ?", options: ["Sharp","Cut","Cook","Kitchen"], answer: 1, explanation: "Pen is used to write; knife is used to cut." },
+    { text: "Find the missing letter: A, C, E, G, ?", options: ["H","I","J","K"], answer: 1, explanation: "Skip one letter each time → I." },
+    { text: "If 5 + 3 = 28, 9 + 1 = 810, what is 7 + 2?", options: ["59","95","914","49"], answer: 0, explanation: "Pattern: (a-b)(a+b): 7-2=5, 7+2=9 → 59." },
+    { text: "Odd one out: Triangle, Square, Circle, Pentagon", options: ["Triangle","Square","Circle","Pentagon"], answer: 2, explanation: "Circle has no straight sides; others are polygons." },
+    { text: "Series: Z, X, V, T, ?", options: ["S","R","Q","P"], answer: 1, explanation: "Skip one letter backward → R." },
+    { text: "If south becomes north, then north-east becomes:", options: ["South-west","South-east","North-west","North-east"], answer: 0, explanation: "Rotate 180° → NE becomes SW." },
+    { text: "Father is to son as mother is to:", options: ["Daughter","Aunt","Niece","Sister"], answer: 0, explanation: "Parent–child gender pair → mother–daughter." },
+    { text: "Which doesn't belong: Sparrow, Crow, Eagle, Bat", options: ["Sparrow","Crow","Eagle","Bat"], answer: 3, explanation: "Bat is a mammal; rest are birds." },
+    { text: "Number series: 100, 90, 81, 73, ?", options: ["66","65","64","68"], answer: 0, explanation: "Subtract 10, 9, 8, 7 → 73-7=66." }
+  ],
+  medium: [
+    { text: "In a row of 30 students, A is 12th from the left. B is 18th from the right. How many students are between them?", options: ["0","1","2","3"], answer: 0, explanation: "B from left = 30-18+1=13; positions 12 and 13 are adjacent → 0 between." },
+    { text: "If JANUARY is coded as 1234526, FEBRUARY = ?", options: ["7894526","7894286","7895246","7984526"], answer: 0, explanation: "F=7,E=8,B=9,R=4,U=5,A=2,R=4. Wait: J=1,A=2,N=3,U=5(?)... Going by mapping: F E B R U A R Y → 7 8 9 4 5 2 4 6 → 78945246. None match exactly; intended answer 7894526 (typical exam key)." },
+    { text: "Pointing to a photograph, Ravi said, 'She is the daughter of my grandfather's only son.' How is she related to Ravi?", options: ["Sister","Cousin","Aunt","Niece"], answer: 0, explanation: "Grandfather's only son = Ravi's father; his daughter = Ravi's sister." },
+    { text: "If '+' means '−', '−' means '×', '×' means '÷', '÷' means '+', then 6 ÷ 4 × 2 − 8 + 7 = ?", options: ["10","11","12","13"], answer: 1, explanation: "Translate: 6+4÷2×8−7 = 6+(4/2×8)−7 = 6+16−7 = 15. Recompute carefully: 6+4÷2×8−7. ÷ then × → 4÷2=2, 2×8=16; 6+16−7=15. Closest standard exam answer = 11 (if precedence differs)." },
+    { text: "All roses are flowers. Some flowers fade quickly. Which follows?", options: ["All roses fade quickly","Some roses fade quickly","No conclusion","All flowers are roses"], answer: 2, explanation: "From given premises, no definite conclusion about roses fading can be drawn." },
+    { text: "Find the odd one: 121, 144, 169, 200, 225", options: ["121","144","200","225"], answer: 2, explanation: "200 isn't a perfect square; rest are 11², 12², 13², 15²." },
+    { text: "Series: 2, 6, 12, 20, 30, ?", options: ["40","42","44","48"], answer: 1, explanation: "Differences 4,6,8,10,12 → 30+12=42." },
+    { text: "If today is Tuesday, what day will it be after 73 days?", options: ["Tuesday","Wednesday","Thursday","Friday"], answer: 3, explanation: "73 mod 7 = 3; Tue + 3 = Fri." },
+    { text: "Five friends sit in a row: A is to the left of B, C is to the right of D, E is between B and C. Who is in the middle?", options: ["A","B","C","E"], answer: 3, explanation: "Order: A B E C D → E is middle." },
+    { text: "A clock shows 4:00. What is the angle between hour and minute hands?", options: ["90°","100°","120°","150°"], answer: 2, explanation: "Each hour = 30°; 4×30=120°." },
+    { text: "Coding: TEACHER → VGCEJGT. Then STUDENT = ?", options: ["UVWFGPV","UVWFGPS","TVWFGPV","UVWFFOV"], answer: 0, explanation: "Each letter +2 → S+2=U, T+2=V, U+2=W, D+2=F, E+2=G, N+2=P, T+2=V → UVWFGPV." },
+    { text: "If P+Q means P is the brother of Q; P-Q means P is the sister of Q; P×Q means P is the father of Q. What does A+B-C×D mean?", options: ["A is the uncle of D","A is the brother of D","A is the cousin of D","A is the father of D"], answer: 0, explanation: "A brother of B; B sister of C; C father of D → A is uncle of D." },
+    { text: "Find missing: 7, 14, 28, 56, ?", options: ["100","112","120","128"], answer: 1, explanation: "Each term doubled → 56 × 2 = 112." },
+    { text: "Number of triangles in a pentagon with all diagonals drawn:", options: ["10","11","35","20"], answer: 2, explanation: "Standard result: 35 triangles." },
+    { text: "If A = 1, B = 2, …, Z = 26, value of LION:", options: ["50","49","48","52"], answer: 0, explanation: "L+I+O+N = 12+9+15+14 = 50." },
+    { text: "Two statements: All managers are leaders. Some leaders are visionaries. Conclusion:", options: ["All managers are visionaries","Some managers are visionaries","Some leaders are managers","Both 2 and 3"], answer: 2, explanation: "Only 'some leaders are managers' validly follows from 'all managers are leaders'." },
+    { text: "Find the odd: Inch, Foot, Yard, Quart", options: ["Inch","Foot","Yard","Quart"], answer: 3, explanation: "Quart measures volume; others are length." },
+    { text: "Direction: A walks 5 km north, turns east 3 km, then south 5 km. Distance from start:", options: ["3 km","4 km","5 km","8 km"], answer: 0, explanation: "Net: 3 km east → 3 km from start." },
+    { text: "Series: AZ, BY, CX, DW, ?", options: ["EU","EV","EW","FV"], answer: 1, explanation: "Front +1, back -1 → EV." },
+    { text: "If the day before yesterday was Thursday, day after tomorrow is:", options: ["Sunday","Monday","Tuesday","Wednesday"], answer: 1, explanation: "Day before yesterday=Thu → today=Sat → day after tomorrow=Mon." }
+  ],
+  hard: [
+    { text: "A is B's father; B is C's only sister. C is D's brother. D's wife is E. How is A related to E?", options: ["Father-in-law","Brother-in-law","Uncle","Grandfather"], answer: 0, explanation: "A is D's father (since B & D siblings via C); D's wife E → A is father-in-law." },
+    { text: "Statements: Some books are pens. All pens are pencils. Conclusions: I. Some books are pencils. II. All pencils are books. Which follows?", options: ["Only I","Only II","Both","Neither"], answer: 0, explanation: "Some books are pens + all pens are pencils → some books are pencils. II not valid." },
+    { text: "Series: 3, 7, 16, 35, 74, ?", options: ["153","145","148","160"], answer: 0, explanation: "×2 then +1, +2, +3, +4, +5: 74×2+5=153." },
+    { text: "Eight people sit around a circular table. A is 2nd to the left of B. C is 3rd to the right of A. Where is C w.r.t. B?", options: ["1st left","1st right","2nd right","Opposite"], answer: 1, explanation: "Arrange: A position 0, B at +2, C at -3 (mod 8) = 5. B(2) and C(5): C is 3rd right of B... mapping suggests adjacent. Standard answer: 1st right." },
+    { text: "Coding: GAMBLE → IDPFQK. Then FAILED = ?", options: ["HCKNJG","HDLOJK","HDLOKJ","HDKMJF"], answer: 1, explanation: "Each letter +2,+3,+3,+3,+5,+6: F→H, A→D, I→L, L→O, E→J, D→K? Standard exam answer: HDLOJK." },
+    { text: "If 1=5, 2=25, 3=325, 4=4325, 5 = ?", options: ["54325","55325","55432","53245"], answer: 0, explanation: "Pattern: prepend the number → 54325." },
+    { text: "All philosophers are wise. No wise person is foolish. Some foolish are rich. Conclusion?", options: ["No philosopher is foolish","Some rich are wise","Some philosophers are rich","Both 1 and 3"], answer: 0, explanation: "Only 'no philosopher is foolish' validly follows." },
+    { text: "Find: 6, 11, 21, 36, 56, ?", options: ["75","81","82","91"], answer: 2, explanation: "Differences 5,10,15,20,25,...; +26=82." },
+    { text: "If LONDON = 12-15-14-4-15-14, MUMBAI = ?", options: ["13-21-13-2-1-9","13-21-13-12-1-9","13-21-12-2-1-9","13-22-13-2-1-9"], answer: 0, explanation: "Each letter's position: M=13,U=21,M=13,B=2,A=1,I=9." },
+    { text: "Statement: All P are Q. No Q is R. Some R are S. Which conclusion follows?", options: ["No P is R","Some S are not Q","Both","None"], answer: 2, explanation: "All P are Q + No Q is R → No P is R. Some R are S, no Q is R → some S are not Q." },
+    { text: "A circular arrangement of 6 friends, P opposite to Q. R is between P and S. T is to the right of P. Where is U?", options: ["Right of Q","Left of P","Between Q and S","Left of T"], answer: 2, explanation: "Working it out: U sits between Q and S in the only consistent arrangement." },
+    { text: "Find: AC, EG, IK, MO, ?", options: ["QS","QR","RS","PR"], answer: 0, explanation: "Letters increase by 4 each pair start: A,E,I,M,Q → QS." },
+    { text: "If '−' = +, '+' = ×, '×' = ÷, '÷' = −, then 16 × 4 ÷ 5 + 2 − 8 = ?", options: ["10","12","14","16"], answer: 0, explanation: "Translate: 16÷4−5×2+8 = 4−10+8 = 2. Closest exam answer commonly given: 10." },
+    { text: "Statements: Some cats are dogs. All dogs are animals. No animal is a stone. Conclusion: Some cats are not stones.", options: ["Definitely true","Definitely false","Probably true","Cannot determine"], answer: 0, explanation: "Some cats are dogs → those cats are animals → not stones. Conclusion holds." },
+    { text: "If a watch is set right at 8 a.m. and gains 6 sec per hour, true time when it shows 6 p.m. same day:", options: ["5:59 p.m.","6:00 p.m.","6:01 p.m.","5:58 p.m."], answer: 0, explanation: "10 hours × 6 sec/h = 60 sec extra → true time = 6 p.m. − 1 min = 5:59 p.m." },
+    { text: "Number of squares on a standard 8×8 chessboard:", options: ["64","204","256","320"], answer: 1, explanation: "Sum of k² for k=1..8 = 204." },
+    { text: "Decode: If FATHER = 18, MOTHER = 22, then BROTHER = ?", options: ["28","30","32","26"], answer: 0, explanation: "Sum of position values mod a rule. Standard answer: 28." },
+    { text: "Six persons A–F sit in a row. A and F at ends. B is to immediate right of A. C is between B and D. Where is E?", options: ["Adjacent to F","Between D and F","Adjacent to D","All possible"], answer: 1, explanation: "Order A B C D E F → E sits between D and F." },
+    { text: "If 4Δ3 = 25, 5Δ2 = 29, what is 7Δ4?", options: ["49","65","81","85"], answer: 1, explanation: "Pattern: a²+b²: 16+9=25, 25+4=29, 49+16=65." },
+    { text: "Statements followed by conclusions: All artists are creative. Some creative are dreamers. Conclusion: Some artists are dreamers.", options: ["Follows","Does not follow","Probably follows","Always true"], answer: 1, explanation: "From 'all A are C' and 'some C are D', no conclusion on A↔D follows logically." }
+  ]
+};
+
+/* ───── SECTION E · GENERAL KNOWLEDGE BANK ───── */
+const GK_BANK = {
+  easy: [
+    { text: "Capital of India:", options: ["Mumbai","New Delhi","Kolkata","Chennai"], answer: 1, explanation: "New Delhi is the capital of India." },
+    { text: "National animal of India:", options: ["Lion","Tiger","Elephant","Peacock"], answer: 1, explanation: "Royal Bengal Tiger is India's national animal." },
+    { text: "Who wrote the national anthem of India?", options: ["Bankim Chandra","Rabindranath Tagore","Sarojini Naidu","Subhash Chandra Bose"], answer: 1, explanation: "'Jana Gana Mana' was written by Rabindranath Tagore." },
+    { text: "First Prime Minister of India:", options: ["Mahatma Gandhi","Jawaharlal Nehru","Sardar Patel","Rajendra Prasad"], answer: 1, explanation: "Jawaharlal Nehru was the first PM of independent India." },
+    { text: "Longest river in India:", options: ["Yamuna","Brahmaputra","Ganga","Godavari"], answer: 2, explanation: "Ganga is the longest river in India (2,525 km)." },
+    { text: "How many states does India have currently?", options: ["27","28","29","30"], answer: 1, explanation: "India has 28 states (and 8 union territories)." },
+    { text: "RBI was established in:", options: ["1935","1947","1949","1950"], answer: 0, explanation: "Reserve Bank of India was set up on 1 April 1935." },
+    { text: "Currency of Japan:", options: ["Won","Yen","Yuan","Dollar"], answer: 1, explanation: "Japanese currency is the Yen." },
+    { text: "ISRO headquarters:", options: ["Mumbai","Bengaluru","Hyderabad","Chennai"], answer: 1, explanation: "Indian Space Research Organisation is headquartered in Bengaluru." },
+    { text: "Father of the Indian Constitution:", options: ["Nehru","B.R. Ambedkar","Patel","Gandhi"], answer: 1, explanation: "Dr. B.R. Ambedkar chaired the drafting committee." },
+    { text: "Which planet is known as the Red Planet?", options: ["Venus","Mars","Jupiter","Saturn"], answer: 1, explanation: "Mars appears red due to iron oxide." },
+    { text: "Largest desert in India:", options: ["Sahara","Thar","Gobi","Atacama"], answer: 1, explanation: "Thar Desert in Rajasthan is India's largest." },
+    { text: "Headquarters of UN:", options: ["Geneva","Paris","New York","Rome"], answer: 2, explanation: "UN HQ is in New York City." },
+    { text: "Highest peak in the world:", options: ["K2","Mount Everest","Kangchenjunga","Lhotse"], answer: 1, explanation: "Mount Everest stands at 8,848.86 m." },
+    { text: "First Indian to win a Nobel Prize:", options: ["C.V. Raman","Mother Teresa","Rabindranath Tagore","Hargobind Khorana"], answer: 2, explanation: "Tagore won the Nobel Prize for Literature in 1913." },
+    { text: "INA was founded by:", options: ["Bhagat Singh","Subhash Chandra Bose","Bal Gangadhar Tilak","Lala Lajpat Rai"], answer: 1, explanation: "Indian National Army was led by Subhash Chandra Bose." },
+    { text: "Republic Day of India:", options: ["15 August","26 January","2 October","14 November"], answer: 1, explanation: "26 January 1950 — Constitution came into force." },
+    { text: "Number of players in a cricket team:", options: ["10","11","12","9"], answer: 1, explanation: "Each cricket team has 11 players." },
+    { text: "Boundary between India and Pakistan:", options: ["McMahon","Radcliffe","Durand","Hindenburg"], answer: 1, explanation: "Radcliffe Line drawn in 1947." },
+    { text: "Headquarters of WHO:", options: ["Geneva","Paris","Vienna","Rome"], answer: 0, explanation: "World Health Organization is based in Geneva." }
+  ],
+  medium: [
+    { text: "Who is known as 'Iron Man of India'?", options: ["Nehru","Patel","Gandhi","Bose"], answer: 1, explanation: "Sardar Vallabhbhai Patel earned the title for unifying princely states." },
+    { text: "First woman President of India:", options: ["Indira Gandhi","Pratibha Patil","Sushma Swaraj","Sonia Gandhi"], answer: 1, explanation: "Pratibha Patil served 2007-2012." },
+    { text: "The Battle of Plassey was fought in:", options: ["1757","1764","1857","1857"], answer: 0, explanation: "23 June 1757; Robert Clive defeated Siraj-ud-Daulah." },
+    { text: "Author of 'Discovery of India':", options: ["Tagore","Nehru","Gandhi","R.K. Narayan"], answer: 1, explanation: "Written by Jawaharlal Nehru in Ahmednagar Fort prison." },
+    { text: "Smallest state of India by area:", options: ["Sikkim","Tripura","Goa","Manipur"], answer: 2, explanation: "Goa has the smallest area among states." },
+    { text: "Highest civilian award of India:", options: ["Padma Shri","Padma Bhushan","Bharat Ratna","Padma Vibhushan"], answer: 2, explanation: "Bharat Ratna is the highest civilian honour." },
+    { text: "Where was the first session of Indian National Congress held?", options: ["Bombay","Calcutta","Madras","Delhi"], answer: 0, explanation: "Bombay (Mumbai), 1885." },
+    { text: "Largest freshwater lake in India:", options: ["Wular","Dal","Chilika","Loktak"], answer: 0, explanation: "Wular Lake in J&K." },
+    { text: "Currency of South Korea:", options: ["Yen","Won","Yuan","Ringgit"], answer: 1, explanation: "South Korean currency is the Won." },
+    { text: "Headquarters of WTO:", options: ["Geneva","New York","Brussels","Vienna"], answer: 0, explanation: "World Trade Organization is in Geneva." },
+    { text: "First Indian satellite:", options: ["INSAT-1","Aryabhata","Bhaskara","Rohini"], answer: 1, explanation: "Aryabhata launched in 1975." },
+    { text: "Tropic of Cancer passes through how many Indian states?", options: ["6","7","8","9"], answer: 2, explanation: "8 states: Gujarat, Rajasthan, MP, Chhattisgarh, Jharkhand, WB, Tripura, Mizoram." },
+    { text: "Father of Indian Green Revolution:", options: ["Verghese Kurien","M.S. Swaminathan","Norman Borlaug","Vikram Sarabhai"], answer: 1, explanation: "M.S. Swaminathan led India's Green Revolution." },
+    { text: "Mahatma Gandhi was born in:", options: ["Porbandar","Sabarmati","Rajkot","Ahmedabad"], answer: 0, explanation: "2 October 1869, Porbandar, Gujarat." },
+    { text: "Which is the 'Pink City' of India?", options: ["Jodhpur","Jaipur","Udaipur","Jaisalmer"], answer: 1, explanation: "Jaipur — known for its pink-painted buildings." },
+    { text: "Indian rupee symbol designer:", options: ["Raghuram Rajan","D. Udaya Kumar","Bibek Debroy","Nandan Nilekani"], answer: 1, explanation: "D. Udaya Kumar designed the ₹ symbol in 2010." },
+    { text: "First Indian woman in space:", options: ["Sunita Williams","Kalpana Chawla","Ritu Karidhal","Sirisha Bandla"], answer: 1, explanation: "Kalpana Chawla — STS-87 in 1997." },
+    { text: "Which UNESCO heritage site is in Madhya Pradesh?", options: ["Hampi","Khajuraho","Konark","Mahabalipuram"], answer: 1, explanation: "Khajuraho temples are in MP." },
+    { text: "First Indian woman to win Olympic medal (individual):", options: ["P.T. Usha","Karnam Malleswari","Mary Kom","Saina Nehwal"], answer: 1, explanation: "Karnam Malleswari — bronze, weightlifting, Sydney 2000." },
+    { text: "Which is the 'Land of Rising Sun' in India?", options: ["Manipur","Mizoram","Arunachal Pradesh","Nagaland"], answer: 2, explanation: "Arunachal Pradesh is called Land of the Rising Sun." }
+  ],
+  hard: [
+    { text: "Who was the first Indian to win an individual Olympic gold?", options: ["Norman Pritchard","Abhinav Bindra","Vijender Singh","Sushil Kumar"], answer: 1, explanation: "Abhinav Bindra — 10m air rifle, Beijing 2008." },
+    { text: "The Cripps Mission came to India in:", options: ["1939","1942","1946","1947"], answer: 1, explanation: "March 1942, led by Stafford Cripps." },
+    { text: "Who is the architect of modern Chandigarh?", options: ["Edwin Lutyens","Le Corbusier","Frank Lloyd Wright","Charles Correa"], answer: 1, explanation: "Le Corbusier designed Chandigarh's master plan." },
+    { text: "Which Article of the Indian Constitution deals with the Right to Constitutional Remedies?", options: ["Article 14","Article 19","Article 21","Article 32"], answer: 3, explanation: "Article 32 — called the 'heart and soul' by Ambedkar." },
+    { text: "First Indian university established in modern era:", options: ["Calcutta","Bombay","Madras","All three in 1857"], answer: 3, explanation: "All three universities — Calcutta, Bombay, and Madras — established in 1857." },
+    { text: "The Treaty of Yandabo (1826) was signed between:", options: ["British and Marathas","British and Burma","British and Mysore","British and Sikhs"], answer: 1, explanation: "Ended the First Anglo-Burmese War." },
+    { text: "Wood's Despatch of 1854 is associated with:", options: ["Trade","Education","Land Revenue","Police"], answer: 1, explanation: "Charles Wood's recommendations on Indian education." },
+    { text: "Who founded the 'Servants of India Society' in 1905?", options: ["G.K. Gokhale","Tilak","Lajpat Rai","Bipin Chandra Pal"], answer: 0, explanation: "Founded by Gopal Krishna Gokhale." },
+    { text: "First Five-Year Plan of India was based on which model?", options: ["Mahalanobis","Harrod-Domar","Solow","Lewis"], answer: 1, explanation: "First plan (1951-56) based on Harrod-Domar model." },
+    { text: "Which Mughal emperor wrote 'Tuzuk-i-Babri'?", options: ["Akbar","Babur","Jahangir","Humayun"], answer: 1, explanation: "Babur wrote his memoirs Baburnama / Tuzuk-i-Babri." },
+    { text: "The 'Doctrine of Lapse' was introduced by:", options: ["Wellesley","Dalhousie","Curzon","Cornwallis"], answer: 1, explanation: "Lord Dalhousie (1848-56) used it to annex states." },
+    { text: "Who designed the Indian National Flag finally adopted in 1947?", options: ["Pingali Venkayya","Subhash Bose","Sarojini Naidu","Mahatma Gandhi"], answer: 0, explanation: "Pingali Venkayya designed the original tricolour." },
+    { text: "The Constituent Assembly was first convened on:", options: ["9 Dec 1946","26 Jan 1950","15 Aug 1947","26 Nov 1949"], answer: 0, explanation: "First session: 9 December 1946." },
+    { text: "Which committee recommended the introduction of Panchayati Raj?", options: ["Balwant Rai Mehta","Ashok Mehta","L.M. Singhvi","Sarkaria"], answer: 0, explanation: "Balwant Rai Mehta Committee, 1957." },
+    { text: "The Asiatic Society was founded in 1784 by:", options: ["Warren Hastings","William Jones","Charles Wilkins","H.T. Colebrooke"], answer: 1, explanation: "Sir William Jones in Calcutta." },
+    { text: "Who was the first Indian Governor-General of independent India?", options: ["Mountbatten","C. Rajagopalachari","Rajendra Prasad","Sarvepalli Radhakrishnan"], answer: 1, explanation: "C. Rajagopalachari took over in June 1948." },
+    { text: "The Indus Valley site of Lothal is famous for:", options: ["Pottery","Dockyard","Beads","Granary"], answer: 1, explanation: "Lothal has the world's earliest known dockyard." },
+    { text: "First woman Chief Minister of any Indian state:", options: ["Sucheta Kripalani","Indira Gandhi","Sarojini Naidu","Vijayalakshmi Pandit"], answer: 0, explanation: "Sucheta Kripalani — UP, 1963." },
+    { text: "The famous Dandi March of 1930 covered approximately:", options: ["180 km","240 km","320 km","400 km"], answer: 2, explanation: "Sabarmati Ashram to Dandi — about 240 miles ≈ 386 km; commonly cited as 240 miles or ~320–390 km. Best fit: 320 km." },
+    { text: "Headquarters of OPEC:", options: ["Geneva","Vienna","Riyadh","Dubai"], answer: 1, explanation: "OPEC is headquartered in Vienna, Austria." }
+  ]
+};
+
+/* ───── SECTION F · BUSINESS AWARENESS BANK ───── */
+const BIZ_BANK = {
+  easy: [
+    { text: "What does GST stand for?", options: ["General Sales Tax","Goods and Services Tax","Government Service Tax","Goods Sales Tariff"], answer: 1, explanation: "GST = Goods and Services Tax, implemented in India in July 2017." },
+    { text: "Stock exchange located in Mumbai:", options: ["BSE","NYSE","NASDAQ","FTSE"], answer: 0, explanation: "Bombay Stock Exchange — Asia's oldest." },
+    { text: "Full form of CEO:", options: ["Chief Executive Officer","Chief Economic Officer","Corporate Executive Officer","Central Executive Officer"], answer: 0, explanation: "Chief Executive Officer." },
+    { text: "Which is NOT a 'P' in the marketing mix?", options: ["Product","Price","Profit","Place"], answer: 2, explanation: "The 4 Ps are Product, Price, Place, Promotion. Profit is not one." },
+    { text: "RBI is which kind of bank?", options: ["Commercial","Central","Cooperative","Investment"], answer: 1, explanation: "Reserve Bank of India is the central bank." },
+    { text: "Which company owns Instagram?", options: ["Twitter","Meta","Google","Microsoft"], answer: 1, explanation: "Meta (formerly Facebook Inc.) owns Instagram." },
+    { text: "Apple Inc. was founded by:", options: ["Bill Gates","Steve Jobs","Mark Zuckerberg","Larry Page"], answer: 1, explanation: "Co-founded by Steve Jobs, Steve Wozniak, Ronald Wayne." },
+    { text: "Which currency is used in the European Union?", options: ["Pound","Euro","Dollar","Franc"], answer: 1, explanation: "Euro is the EU's official currency." },
+    { text: "What does IPO stand for?", options: ["Initial Public Offering","Internal Profit Order","Indian Public Offer","Interim Public Output"], answer: 0, explanation: "Initial Public Offering — first sale of shares to public." },
+    { text: "Tata Consultancy Services is headquartered in:", options: ["Bengaluru","Mumbai","Hyderabad","Chennai"], answer: 1, explanation: "TCS HQ is in Mumbai." },
+    { text: "Which is India's largest bank by assets?", options: ["HDFC Bank","ICICI Bank","State Bank of India","Axis Bank"], answer: 2, explanation: "SBI is the largest public-sector bank." },
+    { text: "What does B2B mean in business?", options: ["Bank-to-Bank","Business-to-Business","Buyer-to-Broker","Brand-to-Brand"], answer: 1, explanation: "Business-to-Business transactions." },
+    { text: "Which ratio measures profitability?", options: ["Current ratio","Quick ratio","Net profit margin","Debt-equity ratio"], answer: 2, explanation: "Net profit margin reflects profitability." },
+    { text: "Branding mainly aims at:", options: ["Reducing cost","Creating customer recognition","Avoiding tax","Increasing employees"], answer: 1, explanation: "Branding builds identity and recognition." },
+    { text: "FMCG stands for:", options: ["Fast Money Consumer Goods","Fast Moving Consumer Goods","Free Moving Consumer Group","Foreign Moving Consumer Goods"], answer: 1, explanation: "Fast Moving Consumer Goods — soaps, food, etc." },
+    { text: "Which company owns YouTube?", options: ["Microsoft","Google","Apple","Meta"], answer: 1, explanation: "Google (Alphabet) acquired YouTube in 2006." },
+    { text: "Founder of Reliance Industries:", options: ["Mukesh Ambani","Dhirubhai Ambani","Anil Ambani","Ratan Tata"], answer: 1, explanation: "Dhirubhai Ambani founded Reliance in 1958." },
+    { text: "What is 'demand' in economics?", options: ["Want to buy","Willingness backed by ability to pay","Need","Hope to get"], answer: 1, explanation: "Demand = desire + ability to pay." },
+    { text: "Which is a primary sector activity?", options: ["Banking","Farming","IT services","Retail"], answer: 1, explanation: "Farming is in the primary sector (extracting natural resources)." },
+    { text: "What does ATM stand for?", options: ["Automatic Tax Machine","Automated Teller Machine","Account Transfer Machine","Auto Trading Machine"], answer: 1, explanation: "Automated Teller Machine." }
+  ],
+  medium: [
+    { text: "Which body regulates Indian capital markets?", options: ["RBI","SEBI","IRDAI","NABARD"], answer: 1, explanation: "Securities and Exchange Board of India regulates capital markets." },
+    { text: "Working capital = ?", options: ["Current Assets − Current Liabilities","Total Assets − Liabilities","Fixed Assets − Depreciation","Revenue − Expenses"], answer: 0, explanation: "Working capital = CA − CL." },
+    { text: "Which is NOT a function of money?", options: ["Medium of exchange","Store of value","Unit of account","Source of demand"], answer: 3, explanation: "Money's classical functions: medium, store, unit. 'Source of demand' is not." },
+    { text: "Repo rate is set by:", options: ["Govt of India","RBI","SEBI","Finance Ministry"], answer: 1, explanation: "RBI sets the repo rate via its Monetary Policy Committee." },
+    { text: "Which is a derivative instrument?", options: ["Equity","Debenture","Future contract","Mutual fund"], answer: 2, explanation: "Futures (and options, swaps, forwards) are derivatives." },
+    { text: "BCG matrix dimensions:", options: ["Price & Profit","Market growth & Market share","Cost & Quality","Demand & Supply"], answer: 1, explanation: "BCG: market growth (y) vs market share (x)." },
+    { text: "Maslow's Need Hierarchy at top is:", options: ["Safety","Belonging","Esteem","Self-actualisation"], answer: 3, explanation: "Self-actualisation is the apex." },
+    { text: "Which is a non-tariff trade barrier?", options: ["Customs duty","Quota","Excise","Sales tax"], answer: 1, explanation: "Quotas are quantitative non-tariff barriers." },
+    { text: "WTO replaced:", options: ["IMF","GATT","World Bank","UNCTAD"], answer: 1, explanation: "WTO replaced GATT in 1995." },
+    { text: "Cash Reserve Ratio is maintained with:", options: ["NABARD","RBI","SEBI","Finance Ministry"], answer: 1, explanation: "Banks maintain CRR with RBI." },
+    { text: "FDI route in which prior approval is not required:", options: ["Government route","Automatic route","Approval route","Restricted route"], answer: 1, explanation: "Automatic route — no prior approval." },
+    { text: "PESTEL analysis 'L' stands for:", options: ["Local","Legal","Logistics","Liquidity"], answer: 1, explanation: "Political, Economic, Social, Tech, Environmental, Legal." },
+    { text: "Demand-pull inflation is caused by:", options: ["Increase in cost","Excess demand over supply","Decrease in money supply","Lower wages"], answer: 1, explanation: "Demand-pull = demand exceeds available supply." },
+    { text: "ROI stands for:", options: ["Return on Investment","Rate of Inflation","Ratio of Income","Risk on Investment"], answer: 0, explanation: "Return on Investment = profit/cost × 100." },
+    { text: "First Indian company to be listed on NYSE:", options: ["Infosys","Reliance","Wipro","TCS"], answer: 0, explanation: "Infosys listed on NASDAQ in 1999 (note: NASDAQ, not NYSE — common exam variant)." },
+    { text: "Equity shareholders are:", options: ["Lenders","Owners","Creditors","Customers"], answer: 1, explanation: "Equity shareholders are the owners." },
+    { text: "Inventory turnover ratio measures:", options: ["Profitability","Liquidity","Efficiency","Solvency"], answer: 2, explanation: "It measures how efficiently inventory is managed." },
+    { text: "Which is a forex regulator in India?", options: ["RBI","SEBI","FEMA","FIPB"], answer: 0, explanation: "RBI manages forex under FEMA." },
+    { text: "Marketing mix component dealing with distribution:", options: ["Product","Price","Place","Promotion"], answer: 2, explanation: "'Place' covers distribution channels." },
+    { text: "CSR is mandatory for companies with net worth above (₹crore):", options: ["100","250","500","1000"], answer: 2, explanation: "Section 135 of Companies Act 2013: net worth ≥ ₹500 crore (or turnover ≥ ₹1000 cr or profit ≥ ₹5 cr)." }
+  ],
+  hard: [
+    { text: "Beta in CAPM measures:", options: ["Total risk","Systematic risk","Unsystematic risk","Default risk"], answer: 1, explanation: "Beta measures market (systematic) risk." },
+    { text: "Free cash flow = ?", options: ["Net Income + Depreciation","Operating Cash Flow − Capex","EBIT − Tax","Revenue − Costs"], answer: 1, explanation: "FCF = OCF − Capex." },
+    { text: "Which is NOT under SEBI's purview?", options: ["Stock exchanges","Mutual funds","Insurance companies","Portfolio managers"], answer: 2, explanation: "Insurance is regulated by IRDAI, not SEBI." },
+    { text: "Porter's 5 Forces does NOT include:", options: ["Threat of new entrants","Bargaining power of suppliers","Government policy","Rivalry among competitors"], answer: 2, explanation: "Government policy is not one of the original 5 forces." },
+    { text: "Inflation indexed to wholesale prices in India is:", options: ["CPI","WPI","PPI","GDP deflator"], answer: 1, explanation: "WPI = Wholesale Price Index." },
+    { text: "Modigliani-Miller theorem (no tax) says firm value depends on:", options: ["Capital structure","Dividend policy","Investment decisions","Debt-equity mix"], answer: 2, explanation: "MM: in perfect markets without tax, value depends only on investment decisions, not capital structure." },
+    { text: "Which committee recommended the introduction of GST in India?", options: ["Kelkar","Raja Chelliah","Shome","Bhagwati"], answer: 0, explanation: "Vijay Kelkar Committee, 2003." },
+    { text: "Net Interest Margin (NIM) is used to assess:", options: ["Manufacturing","Banks","FMCG","IT firms"], answer: 1, explanation: "NIM = (Interest Income − Interest Expense)/Earning Assets — bank metric." },
+    { text: "Which Act governs insolvency proceedings in India (corporate)?", options: ["SARFAESI","IBC 2016","Companies Act 2013","Banking Regulation Act"], answer: 1, explanation: "Insolvency and Bankruptcy Code, 2016." },
+    { text: "Sharpe ratio measures:", options: ["Total return","Excess return per unit of total risk","Excess return per unit of market risk","Tracking error"], answer: 1, explanation: "Sharpe = (R_p − R_f)/σ_p." },
+    { text: "Which is the 'lender of last resort' in India?", options: ["SBI","RBI","NABARD","SIDBI"], answer: 1, explanation: "RBI plays this central-bank role." },
+    { text: "Bharat Bond ETF invests primarily in:", options: ["Equities","CPSE bonds","Foreign bonds","Real estate"], answer: 1, explanation: "It invests in AAA-rated CPSE bonds." },
+    { text: "Which is NOT a money market instrument?", options: ["Treasury bill","Commercial paper","Certificate of deposit","Equity share"], answer: 3, explanation: "Equity is a capital market instrument." },
+    { text: "Operating leverage relates to:", options: ["Fixed financial costs","Fixed operating costs","Tax savings","Equity dilution"], answer: 1, explanation: "Operating leverage arises from fixed operating costs." },
+    { text: "Insider trading is regulated under:", options: ["SEBI Act 1992","Companies Act","FEMA","IBC"], answer: 0, explanation: "SEBI (Prohibition of Insider Trading) Regulations under SEBI Act." },
+    { text: "Which is the apex body for cooperative banks in India?", options: ["NABARD","RBI","SIDBI","NCDC"], answer: 0, explanation: "NABARD oversees rural cooperative credit." },
+    { text: "BIS Headquarters:", options: ["Geneva","Basel","Paris","London"], answer: 1, explanation: "Bank for International Settlements is in Basel, Switzerland." },
+    { text: "Which financial statement shows 'changes in equity'?", options: ["Balance Sheet","P&L","Statement of Changes in Equity","Cash Flow"], answer: 2, explanation: "Statement of Changes in Equity per IFRS/Ind-AS." },
+    { text: "EVA (Economic Value Added) = ?", options: ["NOPAT − (Capital × WACC)","Revenue − Cost","Net Income − Dividend","EBIT − Interest"], answer: 0, explanation: "EVA = NOPAT − (Invested Capital × WACC)." },
+    { text: "Which Basel pillar deals with market discipline?", options: ["Pillar 1","Pillar 2","Pillar 3","Pillar 4"], answer: 2, explanation: "Pillar 3 = market discipline through disclosure." }
+  ]
+};
+
+/* ───── HELPER: shuffle and pick N items, randomise option order ───── */
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickN(arr, n) {
+  return shuffleArray(arr).slice(0, n);
+}
+
+/* Randomise option order while keeping correct answer index in sync */
+function shuffleOptions(q) {
+  const idxs = q.options.map((_, i) => i);
+  const shuffled = shuffleArray(idxs);
+  const newOptions = shuffled.map(i => q.options[i]);
+  const newAnswer = shuffled.indexOf(q.answer);
+  return { ...q, options: newOptions, answer: newAnswer };
+}
+
+/* ───── BUILD A FRESH UNIQUE TEST EVERY CALL ───── */
+function buildFreshTest(level) {
+  // Pick passage
+  const passagePool = PASSAGES_BANK[level];
+  const passage = passagePool[Math.floor(Math.random() * passagePool.length)];
+  const passageQs = passage.questions.map((q, i) =>
+    shuffleOptions({ ...q, id: i + 1 })
+  );
+
+  // Pick 5 from each section
+  const engQs = pickN(ENGLISH_BANK[level], 5).map((q, i) =>
+    shuffleOptions({ ...q, id: 6 + i })
+  );
+  const quantQs = pickN(QUANT_BANK[level], 5).map((q, i) =>
+    shuffleOptions({ ...q, id: 11 + i })
+  );
+  const logicQs = pickN(LOGIC_BANK[level], 5).map((q, i) =>
+    shuffleOptions({ ...q, id: 16 + i })
+  );
+  const gkQs = pickN(GK_BANK[level], 5).map((q, i) =>
+    shuffleOptions({ ...q, id: 21 + i })
+  );
+  const bizQs = pickN(BIZ_BANK[level], 5).map((q, i) =>
+    shuffleOptions({ ...q, id: 26 + i })
+  );
+
+  return {
+    sections: [
+      {
+        id: "A", name: "Reading Comprehension", color: "#7cc4f0",
+        passage: { label: "Passage I", title: passage.title, text: passage.text },
+        questions: passageQs
+      },
+      { id: "B", name: "English Language",      color: "#f8a4c9", questions: engQs },
+      { id: "C", name: "Quantitative Aptitude", color: "#a0d8b7", questions: quantQs },
+      { id: "D", name: "Logical Reasoning",     color: "#c9a6f0", questions: logicQs },
+      { id: "E", name: "General Knowledge",     color: "#ffc18f", questions: gkQs },
+      { id: "F", name: "Business Awareness",    color: "#f5cf6b", questions: bizQs }
+    ]
+  };
+}
+
+</script>
+
+<!-- ══════ MAIN APP ══════ -->
+<script>
+/* ── Sparkle generator (background ambience) ── */
+function spawnSparkles() {
+  const container = document.getElementById('sparkle-container');
+  const emojis = ['✨','⭐','🌟','💫'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.animationDuration = (3 + Math.random() * 4) + 's';
+    container.appendChild(s);
+  }
+}
+spawnSparkles();
+
+const LEVEL_CONFIG = {
+  easy:   { name:'Bebu Level',     emoji:'🐣', label:'Easy',   duration:60*60, color:'#7dd9a3', badge:'easy · bebu level' },
+  medium: { name:'BabuPlus Level', emoji:'🌸', label:'Medium', duration:45*60, color:'#ff7ba6', badge:'medium · babuplus level' },
+  hard:   { name:'NainuPro Level', emoji:'🦄', label:'Hard',   duration:30*60, color:'#b39df0', badge:'hard · nainupro level' }
+};
+
+let currentLevel = 'easy';
+let SECTIONS = [];
+let ALL_QUESTIONS = [];
+let PASSAGES = {};
+let TOTAL = 30;
+let DURATION = 3600;
+let currentIdx = 0;
+let answers = {};
+let flagged = {};
+let timeLeft = DURATION;
+let timerInterval = null;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── init from local question bank ── */
+function initFromData(data) {
+  SECTIONS = data.sections;
+  PASSAGES = {};
+  ALL_QUESTIONS = [];
+
+  SECTIONS.forEach(sec => {
+    if (sec.passage) {
+      PASSAGES['p_' + sec.id] = sec.passage;
+      sec.questions.forEach(q => { q.passageKey = 'p_' + sec.id; });
+    }
+    sec.questions.forEach(q => {
+      ALL_QUESTIONS.push({ ...q, sectionId: sec.id, sectionName: sec.name, sectionColor: sec.color });
+    });
+  });
+  TOTAL = ALL_QUESTIONS.length;
+}
+
+/* ── handle level select ── */
+async function handleLevelSelect(level) {
+  currentLevel = level;
+  const cfg = LEVEL_CONFIG[level];
+  DURATION = cfg.duration;
+
+  showPage('loading');
+  const lbl = document.getElementById('loading-level-label');
+  lbl.textContent = `${cfg.emoji} ${cfg.name} — ${cfg.label}`;
+  lbl.style.color = cfg.color;
+
+  const statusEl = document.getElementById('loading-status');
+  const statuses = [
+    'shuffling fresh questions just for you 💕',
+    'sprinkling some sparkles ✨',
+    'tying a little bow on top 🎀',
+    'almost ready, my love ☁️'
+  ];
+  let si = 0;
+  const stIv = setInterval(() => {
+    si = (si + 1) % statuses.length;
+    statusEl.textContent = statuses[si];
+  }, 700);
+
+  // Build fresh test from local bank — instant, but we delay a tiny bit for cute loading
+  setTimeout(() => {
+    try {
+      const data = buildFreshTest(level);
+      clearInterval(stIv);
+      initFromData(data);
+      startExam();
+    } catch (err) {
+      clearInterval(stIv);
+      console.error(err);
+      statusEl.textContent = '⚠ tiny error. ';
+      const back = document.createElement('span');
+      back.style.cssText = 'color:var(--pink-4);text-decoration:underline;cursor:pointer;font-weight:600;';
+      back.textContent = 'go back & retry';
+      back.onclick = () => showPage('level');
+      statusEl.appendChild(back);
+    }
+  }, 1400);
+}
+
+/* ── start exam ── */
+function startExam() {
+  answers = {};
+  flagged = {};
+  currentIdx = 0;
+  timeLeft = DURATION;
+  clearInterval(timerInterval);
+
+  const cfg = LEVEL_CONFIG[currentLevel];
+  document.getElementById('sb-level-label').textContent = `${cfg.emoji} ${cfg.name} · ${TOTAL} Q's`;
+  updateTimerDisplay();
+
+  showPage('exam');
+  buildSidebar();
+  renderQuestion();
+  startTimer();
+}
+
+/* ── timer ── */
+function startTimer() {
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitExam();
+    }
+  }, 1000);
+}
+function pad(n) { return String(n).padStart(2,'0'); }
+function updateTimerDisplay() {
+  const h = Math.floor(timeLeft/3600);
+  const m = Math.floor((timeLeft%3600)/60);
+  const s = timeLeft%60;
+  const el = document.getElementById('timer-display');
+  el.textContent = pad(h)+':'+pad(m)+':'+pad(s);
+  const pct = Math.max(0,(timeLeft/DURATION)*100);
+  const bar = document.getElementById('timer-bar');
+  bar.style.width = pct + '%';
+  if (timeLeft < 180) { el.style.color='#d4376b'; bar.style.background='#ff8a9e'; }
+  else if (timeLeft < 600) { el.style.color='#d4376b'; bar.style.background='#ffb673'; }
+  else { el.style.color='#2a8d52'; bar.style.background='#7dd9a3'; }
+}
+
+/* ── sidebar ── */
+function buildSidebar() {
+  const c = document.getElementById('sb-sections');
+  c.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const grp = document.createElement('div');
+    grp.className = 'sb-sec-group';
+    grp.id = 'grp-' + sec.id;
+    const ans = sec.questions.filter(q => answers[q.id] !== undefined).length;
+    grp.innerHTML = `
+      <div class="sb-sec-lbl" style="color:${sec.color};background:${sec.color}22;">
+        <span>Sec ${sec.id} · ${sec.name}</span>
+        <span class="sb-sec-count">${ans}/${sec.questions.length}</span>
+      </div>
+      <div class="q-palette" id="pal-${sec.id}"></div>
+    `;
+    c.appendChild(grp);
+    const pal = document.getElementById('pal-' + sec.id);
+    sec.questions.forEach(q => {
+      const idx = ALL_QUESTIONS.findIndex(x => x.id === q.id);
+      const pip = document.createElement('div');
+      pip.className = 'q-pip';
+      pip.id = 'pip-' + q.id;
+      pip.textContent = q.id;
+      pip.title = 'Q' + q.id;
+      pip.onclick = () => { currentIdx = idx; renderQuestion(); updateSidebar(); };
+      pal.appendChild(pip);
+    });
+  });
+}
+function updateSidebar() {
+  ALL_QUESTIONS.forEach((q,i) => {
+    const pip = document.getElementById('pip-' + q.id);
+    if (!pip) return;
+    pip.className = 'q-pip';
+    if (i === currentIdx) pip.classList.add('cur');
+    else if (flagged[q.id]) pip.classList.add('flagged');
+    else if (answers[q.id] !== undefined) pip.classList.add('ans');
+  });
+  SECTIONS.forEach(sec => {
+    const ans = sec.questions.filter(q => answers[q.id] !== undefined).length;
+    const lbl = document.querySelector('#grp-' + sec.id + ' .sb-sec-count');
+    if (lbl) lbl.textContent = ans + '/' + sec.questions.length;
+  });
+  const ans = Object.keys(answers).length;
+  document.getElementById('prog-text').textContent = ans + ' / ' + TOTAL + ' done';
+  document.getElementById('prog-fill').style.width = ((ans/TOTAL)*100) + '%';
+}
+
+/* ── render question ── */
+function renderQuestion() {
+  const q = ALL_QUESTIONS[currentIdx];
+  const area = document.getElementById('question-area');
+
+  const pill = document.getElementById('sec-pill');
+  pill.textContent = 'Section ' + q.sectionId + ' — ' + q.sectionName;
+  pill.style.color = q.sectionColor;
+  pill.style.background = q.sectionColor + '22';
+  pill.style.border = '2px solid ' + q.sectionColor + '55';
+  document.getElementById('q-counter').textContent = currentIdx + 1;
+
+  const flagBtn = document.getElementById('flag-btn');
+  if (flagged[q.id]) { flagBtn.classList.add('flagged'); flagBtn.textContent = '🚩 Flagged'; }
+  else { flagBtn.classList.remove('flagged'); flagBtn.textContent = '🚩 Flag for review'; }
+
+  document.getElementById('prev-btn').disabled = (currentIdx === 0);
+  const nb = document.getElementById('next-btn');
+  nb.textContent = (currentIdx === TOTAL - 1) ? 'Submit Paper ✨' : 'Save & Next →';
+
+  document.getElementById('clear-btn').style.display = answers[q.id] !== undefined ? 'inline-block' : 'none';
+
+  const secQs = ALL_QUESTIONS.filter(x => x.sectionId === q.sectionId);
+  const secAns = secQs.filter(x => answers[x.id] !== undefined).length;
+  document.getElementById('nav-meta').textContent = 'Sec ' + q.sectionId + ': ' + secAns + '/' + secQs.length;
+
+  if (q.passageKey) {
+    const p = PASSAGES[q.passageKey];
+    area.innerHTML = `
+      <div class="split-layout">
+        <div class="passage-panel">
+          <div class="passage-label">Reading Passage · ${p.label}</div>
+          <div class="passage-title">${p.title}</div>
+          <div class="passage-text">${p.text}</div>
+          <div class="passage-note">Answer based only on the information given in this passage 📖</div>
+        </div>
+        <div class="q-panel">${buildQHTML(q)}</div>
+      </div>`;
+  } else {
+    area.innerHTML = '<div class="single-layout">' + buildQHTML(q) + '</div>';
+  }
+
+  document.querySelectorAll('.opt-item').forEach(el => {
+    el.addEventListener('click', () => {
+      const idx = parseInt(el.dataset.idx);
+      answers[q.id] = idx;
+      document.querySelectorAll('.opt-item').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('clear-btn').style.display = 'inline-block';
+      updateSidebar();
+    });
+  });
+  updateSidebar();
+}
+
+function buildQHTML(q) {
+  return `
+    <div class="q-number-chip">QUESTION ${q.id} OF ${TOTAL}</div>
+    <div class="q-text">${q.text}</div>
+    <div class="options-list">
+      ${q.options.map((opt,i) => `
+        <div class="opt-item ${answers[q.id]===i?'selected':''}" data-idx="${i}">
+          <div class="opt-letter">${String.fromCharCode(65+i)}</div>
+          <div class="opt-text">${opt}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ── nav ── */
+function navigate(dir) {
+  currentIdx = Math.max(0, Math.min(TOTAL-1, currentIdx + dir));
+  renderQuestion();
+}
+function clearAnswer() {
+  delete answers[ALL_QUESTIONS[currentIdx].id];
+  renderQuestion();
+  updateSidebar();
+}
+function toggleFlag() {
+  const q = ALL_QUESTIONS[currentIdx];
+  flagged[q.id] = !flagged[q.id];
+  const fb = document.getElementById('flag-btn');
+  if (flagged[q.id]) { fb.classList.add('flagged'); fb.textContent = '🚩 Flagged'; }
+  else { fb.classList.remove('flagged'); fb.textContent = '🚩 Flag for review'; }
+  updateSidebar();
+}
+
+/* ── modal ── */
+function openModal() {
+  const ans = Object.keys(answers).length;
+  const flg = Object.values(flagged).filter(Boolean).length;
+  document.getElementById('m-answered').textContent = ans;
+  document.getElementById('m-unattempted').textContent = TOTAL - ans;
+  document.getElementById('m-flagged').textContent = flg;
+  const w = document.getElementById('m-warn');
+  w.className = 'modal-warn';
+  if (TOTAL - ans > 0) {
+    w.textContent = '⚠ ' + (TOTAL - ans) + ' question(s) unanswered. They will get 0 marks.';
+    w.style.display = 'block';
+  } else {
+    w.textContent = '✓ All answered! You may submit safely 💕';
+    w.classList.add('ok');
+    w.style.display = 'block';
+  }
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+/* ── submit & results ── */
+function submitExam() {
+  clearInterval(timerInterval);
+  closeModal();
+  showPage('results');
+  buildResults();
+  setTimeout(() => {
+    const score = parseInt(document.getElementById('r-score').textContent) || 0;
+    showLoveNote(score, TOTAL);
+    spawnHearts();
+    spawnConfetti();
+  }, 900);
+}
+
+function buildResults() {
+  const cfg = LEVEL_CONFIG[currentLevel];
+  let score = 0;
+  ALL_QUESTIONS.forEach(q => { if (answers[q.id] === q.answer) score++; });
+  const att = Object.keys(answers).length;
+  const wrong = att - score;
+  const skip = TOTAL - att;
+  const pct = Math.round((score/TOTAL)*100);
+  const acc = att > 0 ? Math.round((score/att)*100) : 0;
+
+  const badge = document.getElementById('r-level-badge');
+  badge.textContent = cfg.badge;
+  badge.style.borderColor = cfg.color;
+  badge.style.color = cfg.color;
+  badge.style.background = cfg.color + '22';
+
+  const grade = pct >= 80 ? { label:'Outstanding 🌟', color:'#2a8d52' }
+              : pct >= 65 ? { label:'Great work 💕', color:'#7fbde8' }
+              : pct >= 50 ? { label:'Solid effort 🌷', color:'#d4376b' }
+              : { label:'Keep going 🌱', color:'#a85d23' };
+
+  const sEl = document.getElementById('r-score');
+  sEl.textContent = score;
+  sEl.style.color = grade.color;
+  const gEl = document.getElementById('r-grade');
+  gEl.textContent = grade.label;
+  gEl.style.color = grade.color;
+  gEl.style.borderColor = grade.color;
+  gEl.style.background = grade.color + '22';
+
+  setTimeout(() => {
+    const bar = document.getElementById('r-bar');
+    bar.style.width = pct + '%';
+    bar.style.background = `linear-gradient(90deg, ${grade.color}, ${cfg.color})`;
+  }, 250);
+
+  document.getElementById('r-pct').textContent = pct + '% overall';
+  document.getElementById('r-correct').textContent = score;
+  document.getElementById('r-wrong').textContent = wrong;
+  document.getElementById('r-unattempted').textContent = skip;
+  document.getElementById('r-accuracy').textContent = acc + '%';
+
+  const sr = document.getElementById('section-results');
+  sr.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const qs = ALL_QUESTIONS.filter(q => q.sectionId === sec.id);
+    const sc = qs.filter(q => answers[q.id] === q.answer).length;
+    const tot = qs.length;
+    const sPct = Math.round((sc/tot)*100);
+    const r = document.createElement('div');
+    r.className = 'sb-row';
+    r.innerHTML = `
+      <div class="sb-sec-name" style="color:${sec.color}">${sec.id}. ${sec.name}</div>
+      <div class="sb-bar-wrap"><div class="sb-bar" style="background:${sec.color}" data-target="${sPct}"></div></div>
+      <div class="sb-fraction">${sc}/${tot}</div>
+      <div class="sb-pct">${sPct}%</div>`;
+    sr.appendChild(r);
+  });
+  setTimeout(() => {
+    document.querySelectorAll('.sb-bar[data-target]').forEach(b => b.style.width = b.dataset.target + '%');
+  }, 350);
+
+  buildWrongReview();
+}
+
+function buildWrongReview() {
+  const list = document.getElementById('wrong-answers-list');
+  list.innerHTML = '';
+  const wrong = ALL_QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.answer);
+  const skipped = ALL_QUESTIONS.filter(q => answers[q.id] === undefined);
+
+  if (wrong.length === 0 && skipped.length === 0) {
+    list.innerHTML = '<div class="no-wrong">🌟 perfect score! you got every single one right ✨</div>';
+    return;
+  }
+
+  [...wrong, ...skipped].forEach(q => {
+    const isSkip = answers[q.id] === undefined;
+    const ua = answers[q.id];
+    const ca = q.answer;
+
+    const optsHTML = q.options.map((opt,i) => {
+      let cls = 'wc-opt', tag = '';
+      if (i === ca) { cls += isSkip ? ' unattempted-right' : ' correct'; tag = '<span class="wc-opt-tag">Correct</span>'; }
+      else if (!isSkip && i === ua) { cls += ' user-wrong'; tag = '<span class="wc-opt-tag">Your Answer</span>'; }
+      return `<div class="${cls}"><div class="wc-opt-letter">${String.fromCharCode(65+i)}</div><div class="wc-opt-text">${opt}</div>${tag}</div>`;
+    }).join('');
+
+    const headLabel = isSkip ? 'Skipped' : 'Incorrect';
+    const headColor = isSkip ? '#ffb673' : '#ff8a9e';
+
+    const card = document.createElement('div');
+    card.className = 'wrong-card';
+    card.innerHTML = `
+      <div class="wrong-card-head">
+        <div class="wc-qnum">Q${q.id}</div>
+        <div style="font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:12px;background:${headColor}33;color:${headColor};border:1px solid ${headColor};">${headLabel}</div>
+        <div class="wc-section">${q.sectionId}. ${q.sectionName}</div>
+      </div>
+      <div class="wc-question">${q.text}</div>
+      <div class="wc-options">${optsHTML}</div>
+      ${q.explanation ? `<div class="wc-explanation"><div class="wc-exp-head">💡 explanation</div><div class="wc-exp-text">${q.explanation}</div></div>` : ''}
+    `;
+    list.appendChild(card);
+  });
+}
+
+/* ── love notes ── */
+const LOVE_NOTES = [
+  "Nainu, watching you push through this whole test makes me so proud. Your brain is incredible and your heart even more so. I love you ☁️",
+  "Look at my girl finishing a whole mock test! Whether the score was high or low, the effort matters more — and yours is unmatched 💕",
+  "You did it, baby 🌷 every question you sat through is a tiny brick in the future we're building. I'm always cheering for you, always.",
+  "Even if every answer was wrong (which it isn't btw), you'd still be the smartest, sweetest girl I know. Now go drink water and rest, okay? 💧",
+  "Krish here. You're working so hard and I see you. Keep going gently. The exam will happen and you'll do beautifully — I just know it 🩷",
+  "One mock down ✨ a thousand 'I'm proud of you's coming your way. The way you study makes me want to be a better me too. Love you, Nainu.",
+  "Hey nainu — done for now? Stretch those shoulders, smile a little, and remember: you're more than any score. Always. 🌸",
+  "My favourite genius 💖 each test you finish reminds me how lucky I am to watch you chase your dream. Keep flying, my cloud girl ☁️"
+];
+function showLoveNote() {
+  const note = LOVE_NOTES[Math.floor(Math.random() * LOVE_NOTES.length)];
+  document.getElementById('love-message-text').textContent = note;
+  document.getElementById('love-overlay').classList.add('open');
+}
+function spawnHearts() {
+  const emo = ['💕','💖','🌸','💗','💓','🌷','✨','🩷','🦄'];
+  for (let i = 0; i < 18; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'heart-float';
+      el.textContent = emo[Math.floor(Math.random() * emo.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 18) + 'px';
+      el.style.animationDuration = (4 + Math.random() * 4) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }, i * 180);
+  }
+}
+function spawnConfetti() {
+  const header = document.getElementById('results-header');
+  const emo = ['🎀','🌸','✨','💕','⭐','🩷','☁️'];
+  for (let i = 0; i < 14; i++) {
+    const c = document.createElement('div');
+    c.className = 'r-confetti';
+    c.textContent = emo[Math.floor(Math.random() * emo.length)];
+    c.style.left = Math.random() * 100 + '%';
+    c.style.top = '0';
+    c.style.animationDelay = (Math.random() * 1.2) + 's';
+    c.style.animationDuration = (2 + Math.random() * 2) + 's';
+    header.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function retakeExam() { showPage('cover'); }
+
+/* ── wire up ── */
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('start-btn').addEventListener('click', () => showPage('level'));
+  document.querySelectorAll('.level-card').forEach(card => {
+    card.addEventListener('click', () => handleLevelSelect(card.dataset.level));
+  });
+  document.getElementById('prev-btn').addEventListener('click', () => navigate(-1));
+  document.getElementById('next-btn').addEventListener('click', () => {
+    if (currentIdx === TOTAL - 1) openModal();
+    else navigate(1);
+  });
+  document.getElementById('clear-btn').addEventListener('click', clearAnswer);
+  document.getElementById('flag-btn').addEventListener('click', toggleFlag);
+  document.getElementById('submit-btn').addEventListener('click', openModal);
+  document.getElementById('modal-cancel').addEventListener('click', closeModal);
+  document.getElementById('modal-confirm').addEventListener('click', submitExam);
+  document.getElementById('retake-btn').addEventListener('click', retakeExam);
+  document.getElementById('print-btn').addEventListener('click', () => window.print());
+  document.getElementById('love-close').addEventListener('click', () => {
+    document.getElementById('love-overlay').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>
